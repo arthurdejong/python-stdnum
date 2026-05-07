@@ -39,6 +39,10 @@ False
 False
 >>> cae.is_valid('ES00008XX567A')  # invalid CAE activity key
 False
+>>> cae.is_valid('ES00046F7567A')  # valid CAE with F7 activity key (Anexo XLII EHA/3482/2007)
+True
+>>> cae.is_valid('ES00028GP567A')  # valid CAE with GP activity key (Anexo XLII EHA/3482/2007)
+True
 >>> cae.is_valid('ES00008V1X67A')  # invalid CAE characters tenth, eleventh and twelfth must be digits
 False
 >>> cae.is_valid('ES00008V15X7A')  # invalid CAE characters tenth, eleventh and twelfth must be digits
@@ -147,6 +151,7 @@ These should all be valid numbers.
 ... ES00027OV567A
 ... ES00028A2567A
 ... ES00028B6567A
+... ES00028GP567A
 ... ES00028HA567A
 ... ES00028HD567A
 ... ES00028PF567A
@@ -215,6 +220,7 @@ These should all be valid numbers.
 ... ES00045HR567A
 ... ES00045OB567A
 ... ES00046B0567A
+... ES00046F7567A
 ... ES00046H9567A
 ... ES00046HQ567A
 ... ES00047DM567A
