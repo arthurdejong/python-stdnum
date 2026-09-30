@@ -47,7 +47,7 @@ Traceback (most recent call last):
 InvalidChecksum: ...
 
 
-Checks of the 13 digit ОГРНИП, OGRNIP
+Checks of the 15 digit ОГРНИП, OGRNIP
 
 >>> ogrn.validate('985768585948944')  # OGRNIP with invalid start digit
 Traceback (most recent call last):
@@ -74,3 +74,13 @@ This is a list of OGRNs that should all be valid numbers:
 ... '''
 >>> [x for x in valid_numbers.splitlines() if x and not ogrn.is_valid(x)]
 []
+
+
+For OGRNIP only take the last digit of the remainder.
+
+>>> ogrn.validate('304500116000180')
+'304500116000180'
+>>> ogrn.calc_check_digit('398386756508891')
+'1'
+>>> ogrn.is_valid('316774600000162')
+True
