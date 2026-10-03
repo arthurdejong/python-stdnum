@@ -88,6 +88,18 @@ Traceback (most recent call last):
 InvalidComponent: ...
 
 
+Some extra checks for the b58decode() function for some corner cases.
+
+>>> bitcoin.b58decode('1')
+b'\x00'
+>>> bitcoin.b58decode('11')
+b'\x00\x00'
+>>> bitcoin.b58decode('2')
+b'\x01'
+>>> bitcoin.b58decode('')
+b''
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = '''
