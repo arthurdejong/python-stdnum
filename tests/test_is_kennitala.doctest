@@ -23,6 +23,14 @@ module.
 >>> from stdnum.exceptions import *
 
 
+Non-ASCII digits are not valid and should be rejected.
+
+>>> kennitala.validate('120174-33٩9')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = '''

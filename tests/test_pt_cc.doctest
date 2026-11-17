@@ -23,6 +23,18 @@ useful as module documentation.
 >>> from stdnum.pt import cc
 
 
+Letters and digits outside of the ASCII range are not valid.
+
+>>> cc.validate('00000000 ٠ ZZ4')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> cc.validate('٠٠٠٠٠٠٠٠٠ZZ4')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = '''

@@ -23,6 +23,14 @@ tries to validate a number of numbers that have been found online.
 >>> from stdnum.exceptions import *
 
 
+Non-ASCII digits and letters are not valid and should be rejected.
+
+>>> cnpj.validate('07.195.358/000١-66')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = '''

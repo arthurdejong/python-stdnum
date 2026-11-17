@@ -108,3 +108,11 @@ compact() and format() don't do much special:
 '131052A308T'
 >>> hetu.format('131052a308t')
 '131052A308T'
+
+
+Non-ASCII digits and letters are not valid and should be rejected.
+
+>>> hetu.validate('131052-30٨T')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...

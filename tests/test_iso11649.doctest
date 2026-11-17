@@ -23,11 +23,18 @@ tries to validate a number of numbers that have been generated online.
 >>> from stdnum.exceptions import *
 
 
+Non-ASCII digits (here ARABIC-INDIC DIGITs) are not valid and should be rejected.
+
+>>> stdnum.iso11649.validate('RF\u0661\u0668 \u0665\u0663\u0669\u0660 \u0660\u0667\u0665\u0664 \u0667\u0660\u0663\u0664')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
+
 The following numbers have been randomly generated at:
 https://www.mobilefish.com/services/creditor_reference/creditor_reference.php
 
 They should all be valid iso11649 structured creditor reference numbers
-
 
 >>> numbers = '''
 ...

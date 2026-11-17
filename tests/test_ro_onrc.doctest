@@ -96,6 +96,14 @@ Traceback (most recent call last):
 InvalidComponent: ...
 
 
+Non-ASCII digits and letters should be rejected.
+
+>>> onrc.validate('J1/384/13.0٣.2015')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = '''

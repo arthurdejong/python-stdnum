@@ -45,6 +45,14 @@ Traceback (most recent call last):
 InvalidFormat: ...
 
 
+Non-ASCII digits (here Arabic-Indic digits) should be rejected.
+
+>>> lei.validate('\u0662\u0661\u0663\u0668\u0660\u0660KUD\u0668LAJWSQ\u0669D\u0661\u0665')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = '''
