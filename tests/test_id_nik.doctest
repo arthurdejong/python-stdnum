@@ -1,0 +1,58 @@
+test_id_nik.doctest - more detailed doctests for stdnum.id.nik module
+
+Copyright (C) 2026 FSA-G
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains more detailed doctests for the stdnum.id.nik module. It
+tries to test more corner cases and detailed functionality that is not really
+useful as module documentation.
+
+>>> from stdnum.id import nik
+
+
+Numbers registered in Kalimantan Utara (province code 65, created in 2012)
+and in the provinces created in Papua in 2022 (codes 92 to 96) are valid.
+
+>>> nik.validate('6501011708450001')  # Bulungan, Kalimantan Utara
+'6501011708450001'
+>>> nik.validate('6571011708450001')  # Tarakan, Kalimantan Utara
+'6571011708450001'
+>>> nik.validate('9202011708450001')  # Manokwari, Papua Barat
+'9202011708450001'
+>>> nik.validate('9301011708450001')  # Merauke, Papua Selatan
+'9301011708450001'
+>>> nik.validate('9501011708450001')  # Jayawijaya, Papua Pegunungan
+'9501011708450001'
+>>> nik.validate('9671011708450001')  # Sorong, Papua Barat Daya
+'9671011708450001'
+
+
+Numbers issued with the codes used before these changes remain valid.
+
+>>> nik.validate('6406011708450001')  # Malinau, then in Kalimantan Timur
+'6406011708450001'
+>>> nik.validate('9101011708450001')  # Fakfak, then in Papua Barat
+'9101011708450001'
+>>> nik.validate('9401011708450001')  # Merauke, then in Papua
+'9401011708450001'
+
+
+Unknown provinces are still rejected.
+
+>>> nik.validate('9701011708450001')
+Traceback (most recent call last):
+    ...
+InvalidComponent: ...
