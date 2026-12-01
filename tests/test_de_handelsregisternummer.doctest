@@ -83,6 +83,52 @@ The compact function does minimal validation.
 'KXln HRB 49263'
 
 
+A court that was absorbed keeps its own numbers. The current court, früher
+(formerly), and the old court stay together and are not rewritten as the
+successor. A bare old court name is that court, not the successor.
+
+>>> handelsregisternummer.validate('Paderborn früher Höxter HRB 9')
+'Paderborn früher Höxter HRB 9'
+>>> handelsregisternummer.validate('Paderborn HRB 3659')
+'Paderborn HRB 3659'
+>>> handelsregisternummer.validate('Düsseldorf früher Langenfeld HRB 1703')
+'Düsseldorf früher Langenfeld HRB 1703'
+>>> handelsregisternummer.validate('Frankfurt am Main früher Bad Vilbel PR 1367')
+'Frankfurt am Main früher Bad Vilbel PR 1367'
+>>> handelsregisternummer.validate('Paderborn fruher Höxter HRB 9')
+'Paderborn früher Höxter HRB 9'
+>>> handelsregisternummer.validate('Paderborn früher Hoxter HRB 9')
+'Paderborn früher Höxter HRB 9'
+>>> handelsregisternummer.validate('Höxter HRB 9')
+'Höxter HRB 9'
+>>> handelsregisternummer.validate('Wolmirstedt HRB 1')
+'Wolmirstedt HRB 1'
+>>> handelsregisternummer.validate('Wormirstedt HRB 1')
+'Wolmirstedt HRB 1'
+>>> handelsregisternummer.validate('Wormirstedt (Wolmirstedt) HRB 1')
+'Wolmirstedt HRB 1'
+>>> handelsregisternummer.validate('Nowhere HRB 1')
+Traceback (most recent call last):
+  ...
+InvalidComponent: ...
+>>> handelsregisternummer.validate('Nowhere früher Höxter HRB 1')
+Traceback (most recent call last):
+  ...
+InvalidComponent: ...
+>>> handelsregisternummer.validate('Paderborn früher Nowhere HRB 1')
+Traceback (most recent call last):
+  ...
+InvalidComponent: ...
+>>> handelsregisternummer.validate('früher Höxter HRB 1')
+Traceback (most recent call last):
+  ...
+InvalidComponent: ...
+>>> handelsregisternummer.validate('Paderborn früher HRB 1')
+Traceback (most recent call last):
+  ...
+InvalidComponent: ...
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = """
