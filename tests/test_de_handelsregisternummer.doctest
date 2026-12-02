@@ -95,6 +95,13 @@ successor. A bare old court name is that court, not the successor.
 'Düsseldorf früher Langenfeld HRB 1703'
 >>> handelsregisternummer.validate('Frankfurt am Main früher Bad Vilbel PR 1367')
 'Frankfurt am Main früher Bad Vilbel PR 1367'
+
+A current registration can name an old court that still keeps its own register.
+
+>>> handelsregisternummer.validate('Chemnitz früher Leipzig HRB 101463')
+'Chemnitz früher Leipzig HRB 101463'
+>>> handelsregisternummer.validate('Stralsund früher Rostock HRA 1766')
+'Stralsund früher Rostock HRA 1766'
 >>> handelsregisternummer.validate('Paderborn fruher Höxter HRB 9')
 'Paderborn früher Höxter HRB 9'
 >>> handelsregisternummer.validate('Paderborn früher Hoxter HRB 9')

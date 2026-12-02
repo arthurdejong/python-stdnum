@@ -562,6 +562,9 @@ def _resolve_court(court: str) -> str:
     )
     if len(parts) != 2:
         raise InvalidComponent()
+    # A registration moves when a district changes, and both courts can stay
+    # open. FORMER_COURTS is only the closed courts missing from
+    # GERMAN_COURTS, so the old court is looked up in the full list.
     current = _courts.get(_to_min(parts[0]))
     former = _courts.get(_to_min(parts[1]))
     if not current or not former:
