@@ -1,0 +1,151 @@
+test_ir_kodemelli.doctest - more detailed doctests for stdnum.ir.kodemelli module
+coding: utf-8
+
+Copyright (C) 2026 Abolfazl Ranjbaran
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains more detailed doctests for the stdnum.ir.kodemelli module.
+It tries to test more corner cases and detailed functionality that is not
+really useful as module documentation.
+
+>>> from stdnum.ir import kodemelli
+
+
+The number may be written with separators or with Persian or Arabic-Indic
+digits.
+
+>>> kodemelli.validate(' 001 301713 6 ')
+'0013017136'
+>>> kodemelli.validate('001.301713.6')
+'0013017136'
+>>> kodemelli.validate('۰۰۱-۳۰۱۷۱۳-۶')
+'0013017136'
+>>> kodemelli.validate('٠٠١٣٠١٧١٣٦')
+'0013017136'
+>>> kodemelli.format('۰۰۱۳۰۱۷۱۳۶')
+'001-301713-6'
+
+
+Leading zeros are significant, so a number that lost them is too short.
+
+>>> kodemelli.validate('13017136')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> kodemelli.validate('00130171366')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> kodemelli.validate('001301713A')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
+
+The check digit is the remainder of the weighted sum when that remainder is 0
+or 1, and 11 minus the remainder otherwise.
+
+>>> kodemelli.calc_check_digit('016969438')
+'0'
+>>> kodemelli.calc_check_digit('003442539')
+'1'
+>>> kodemelli.calc_check_digit('001301713')
+'6'
+
+
+A zero serial number is not valid, even with a matching check digit.
+
+>>> kodemelli.validate('0000000000')
+Traceback (most recent call last):
+    ...
+InvalidComponent: ...
+>>> kodemelli.is_valid('0010000003')
+False
+
+
+The national identity code is also available as the personal ID of Iran.
+
+>>> from stdnum.ir import personalid
+>>> personalid.is_valid('0013017136')
+True
+
+
+These have been generated using the check digit algorithm and only test the
+validation; they do not refer to real people.
+
+>>> numbers = '''
+...
+... 0013017136
+... 0028055160
+... 0048057983
+... 0077381890
+... 0083927468
+... 0134385535
+... 0159713994
+... 0205688391
+... 0257777156
+... 0402888456
+... 0456692533
+... 0616644671
+... 0776431803
+... 1288070454
+... 1363472739
+... 1577173147
+... 2288335629
+... 2490257757
+... 2728077355
+... 3002519065
+... 3258854408
+... 3617800807
+... 3842021038
+... 4307693469
+... 4402010926
+... 4962412991
+... 5169272359
+... 5652596317
+... 5931657649
+... 6362760336
+... 6539495129
+... 6931908200
+... 7317709050
+... 7548819595
+... 8104501811
+... 8267407170
+... 8766585708
+... 9310461225
+... 9502887387
+... 9906925604
+... 0169694380
+... 0034425391
+...
+... '''
+>>> [x for x in numbers.splitlines() if x and not kodemelli.is_valid(x)]
+[]
+
+
+These numbers have an incorrect check digit.
+
+>>> numbers = '''
+...
+... 0013017137
+... 0028055161
+... 0169694381
+... 0034425390
+... 9906925605
+...
+... '''
+>>> [x for x in numbers.splitlines() if x and kodemelli.is_valid(x)]
+[]
