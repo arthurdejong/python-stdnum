@@ -146,6 +146,7 @@ Currently this package supports the following formats:
  * GSTIN (Goods and Services Tax identification number, Indian VAT number)
  * PAN (Permanent Account Number, Indian income tax identifier)
  * VID (Indian personal virtual identity number)
+ * Kod-e Melli (کد ملی, Iranian national identity code)
  * Kennitala (Icelandic personal and organisation identity code)
  * VSK number (Virðisaukaskattsnúmer, Icelandic VAT number)
  * ISAN (International Standard Audiovisual Number)
