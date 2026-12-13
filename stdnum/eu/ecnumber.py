@@ -49,7 +49,7 @@ _ec_number_re = re.compile(r'^[0-9]{3}-[0-9]{3}-[0-9]$')
 
 def compact(number: str) -> str:
     """Convert the number to the minimal representation."""
-    number = clean(number, ' ').strip()
+    number = clean(number, ' ')
     if '-' not in number:
         number = '-'.join((number[:3], number[3:6], number[6:]))
     return number

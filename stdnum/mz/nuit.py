@@ -51,7 +51,7 @@ from stdnum.util import clean, isdigits
 
 def compact(number: str) -> str:
     """Convert the number to the minimal representation."""
-    return clean(number, ' -.').strip()
+    return clean(number, ' -.')
 
 
 def calc_check_digit(number: str) -> str:

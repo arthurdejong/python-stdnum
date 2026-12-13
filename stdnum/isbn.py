@@ -71,7 +71,7 @@ def compact(number: str, convert: bool = False) -> str:
     of any valid ISBN separators and removes surrounding whitespace. If the
     convert parameter is True the number is also converted to ISBN-13
     format."""
-    number = clean(number, ' -').strip().upper()
+    number = clean(number, ' -').upper()
     if len(number) == 9:
         number = '0' + number
     if convert:

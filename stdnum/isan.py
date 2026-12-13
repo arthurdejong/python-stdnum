@@ -56,7 +56,7 @@ def split(number: str) -> tuple[str, str, str, str, str]:
     """Split the number into a root, an episode or part, a check digit a
     version and another check digit. If any of the parts are missing an empty
     string is returned."""
-    number = clean(number, ' -').strip().upper()
+    number = clean(number, ' -').upper()
     if len(number) == 17 or len(number) == 26:
         return number[0:12], number[12:16], number[16], number[17:25], number[25:]
     elif len(number) > 16:

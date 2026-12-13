@@ -54,7 +54,7 @@ from stdnum.util import clean
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    number = clean(number, ' ').strip()
+    number = clean(number, ' ')
     if number[:3].lower() == 'bc1':
         number = number.lower()
     return number

@@ -55,7 +55,7 @@ from stdnum.util import clean, isdigits
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, ' -').upper().strip().lstrip('0')
+    return clean(number, ' -').upper().lstrip('0')
 
 
 def calc_check_digit(number: str) -> str:

@@ -63,7 +63,7 @@ _rcs_validation_regex = re.compile(
 
 def compact(number: str) -> str:
     """Convert the number to the minimal representation."""
-    parts = clean(number).strip().split()
+    parts = clean(number).split()
     rest = ''.join(parts[2:])
     return ' '.join(parts[:2] + [rest[:1], siren.compact(rest[1:])])
 

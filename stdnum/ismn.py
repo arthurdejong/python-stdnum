@@ -50,7 +50,7 @@ from stdnum.util import clean
 def compact(number: str) -> str:
     """Convert the ISMN to the minimal representation. This strips the number
     of any valid ISMN separators and removes surrounding whitespace."""
-    return clean(number, ' -.').strip().upper()
+    return clean(number, ' -.').upper()
 
 
 def validate(number: str) -> str:

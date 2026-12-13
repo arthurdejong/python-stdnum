@@ -54,7 +54,7 @@ _lownumbers = set((
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips
     surrounding whitespace and separation dash."""
-    return clean(number, '.').strip().lstrip('0')
+    return clean(number, '.').lstrip('0')
 
 
 def validate(number: str) -> str:

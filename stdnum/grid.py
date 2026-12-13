@@ -44,7 +44,7 @@ from stdnum.util import clean
 def compact(number: str) -> str:
     """Convert the GRid to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    number = clean(number, ' -').strip().upper()
+    number = clean(number, ' -').upper()
     if number.startswith('GRID:'):
         number = number[5:]
     return number

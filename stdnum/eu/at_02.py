@@ -52,7 +52,7 @@ _alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 def compact(number: str) -> str:
     """Convert the AT-02 number to the minimal representation. This strips
     the number of any valid separators and removes invalid characters."""
-    return clean(number, ' -/?:().,\'+"').strip().upper()
+    return clean(number, ' -/?:().,\'+"').upper()
 
 
 def _to_base10(number: str) -> str:

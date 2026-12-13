@@ -64,7 +64,7 @@ def compact(number: str) -> str:
     This strips the number of any valid separators and removes surrounding
     whitespace.
     """
-    number = clean(number, ' -').upper().strip()
+    number = clean(number, ' -').upper()
     if number.startswith('UY'):
         return number[2:]
     return number

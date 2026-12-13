@@ -62,7 +62,7 @@ def compact(number: str) -> str:
     """Convert the kennitala to the minimal representation. This
     strips surrounding whitespace and separation dash, and converts it
     to upper case."""
-    return clean(number, '-').upper().strip()
+    return clean(number, '-').upper()
 
 
 def checksum(number: str) -> int:

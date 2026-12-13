@@ -50,7 +50,7 @@ from stdnum.util import clean, isdigits
 def compact(number: str) -> str:
     """Convert the Veronumero to the minimal representation. This strips
     surrounding whitespace and removes separators."""
-    return clean(number, ' ').strip()
+    return clean(number, ' ')
 
 
 def validate(number: str) -> str:

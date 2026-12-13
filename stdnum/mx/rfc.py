@@ -84,7 +84,7 @@ _alphabet = '0123456789ABCDEFGHIJKLMN&OPQRSTUVWXYZ Ñ'
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips
     surrounding whitespace and separation dash."""
-    return clean(number, '-_ ').upper().strip()
+    return clean(number, '-_ ').upper()
 
 
 def _get_date(number: str) -> datetime.date:

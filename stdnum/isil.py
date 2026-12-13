@@ -67,7 +67,7 @@ _alphabet = set(
 def compact(number: str) -> str:
     """Convert the ISIL to the minimal representation. This strips
     surrounding whitespace."""
-    return clean(number, '').strip()
+    return clean(number, '')
 
 
 def _is_known_agency(agency: str) -> bool:

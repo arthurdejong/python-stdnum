@@ -54,7 +54,7 @@ _iso6346_re = re.compile(r'^\w{3}(U|J|Z|R)\d{7}$')
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, ' ').strip().upper()
+    return clean(number, ' ').upper()
 
 
 def calc_check_digit(number: str) -> str:

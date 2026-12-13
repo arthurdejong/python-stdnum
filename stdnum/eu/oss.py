@@ -89,7 +89,7 @@ ISO_3166_1_MEMBER_STATES = (
 
 def compact(number: str) -> str:
     """Compact European VAT Number"""
-    return clean(number, ' -').upper().strip()
+    return clean(number, ' -').upper()
 
 
 def validate(number: str) -> str:

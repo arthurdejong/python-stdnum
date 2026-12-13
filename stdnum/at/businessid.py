@@ -51,7 +51,7 @@ def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace.
     Preceding "FN" is also removed."""
-    number = clean(number, ' -./').strip()
+    number = clean(number, ' -./')
     if number.upper().startswith('FN'):
         number = number[2:]
     return number

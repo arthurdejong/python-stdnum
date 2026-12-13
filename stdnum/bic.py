@@ -91,7 +91,7 @@ _country_codes = {
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any surrounding whitespace."""
-    return clean(number, ' -').strip().upper()
+    return clean(number, ' -').upper()
 
 
 def validate(number: str) -> str:

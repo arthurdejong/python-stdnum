@@ -73,7 +73,7 @@ def _get_cc_module(cc: str) -> NumberValidationModule:
 
 def compact(number: str) -> str:
     """Convert the number to the minimal representation."""
-    number = clean(number).strip()
+    number = clean(number)
     module = _get_cc_module(number[:2])
     try:
         return number[:2].upper() + module.compact(number[2:])
@@ -86,7 +86,7 @@ def validate(number: str) -> str:
 
     This performs the country-specific check for the number.
     """
-    number = clean(number, '').strip()
+    number = clean(number, '')
     module = _get_cc_module(number[:2])
     try:
         return number[:2].upper() + module.validate(number[2:])

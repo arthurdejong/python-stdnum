@@ -54,7 +54,7 @@ _cc_re = re.compile(r'^\d*[A-Z0-9]{2}\d$')
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    number = clean(number, ' ').upper().strip()
+    number = clean(number, ' ').upper()
     return number
 
 

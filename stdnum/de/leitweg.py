@@ -54,7 +54,7 @@ def compact(number: str) -> str:
     Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace.
     """
-    return number.strip().upper()  # no valid separators, dashes part of the format
+    return number.upper()  # no valid separators, dashes part of the format
 
 
 def validate(number: str) -> str:

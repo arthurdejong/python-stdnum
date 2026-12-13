@@ -67,7 +67,7 @@ def compact(number: str) -> str:
     This strips the number of any valid separators and removes
     surrounding whitespace.
     """
-    return clean(number, ' -.').strip()
+    return clean(number, ' -.')
 
 
 def get_birth_date(number: str, minyear: int = 1920) -> datetime.date:

@@ -81,7 +81,7 @@ def compact(number: str) -> str:
     whitespace. For a more consistent compact representation use
     :func:`validate()`.
     """
-    return clean(number, '()').strip()
+    return clean(number, '()')
 
 
 def _encode_decimal(ai: str, fmt: str, value: object) -> tuple[str, str]:

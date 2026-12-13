@@ -65,7 +65,7 @@ from stdnum.util import clean, isdigits
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, ' -').strip()
+    return clean(number, ' -')
 
 
 def checksum(number: str) -> int:

@@ -57,7 +57,7 @@ _base32_alphabet = '0123456789BCDFGHJKLMNPQRSTUVWXYZ'
 
 def compact(number: str) -> str:
     """Convert the number to the minimal representation."""
-    return clean(number, ' ').upper().strip()
+    return clean(number, ' ').upper()
 
 
 def from_base32(number: str) -> str:

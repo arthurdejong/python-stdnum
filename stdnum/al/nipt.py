@@ -63,7 +63,7 @@ _nipt_re = re.compile(r'^[A-M][0-9]{8}[A-Z]$')
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    number = clean(number, ' ').upper().strip()
+    number = clean(number, ' ').upper()
     if number.startswith('AL'):
         number = number[2:]
     if number.startswith('(AL)'):

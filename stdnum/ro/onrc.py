@@ -70,7 +70,7 @@ _counties = set(list(range(1, 41)) + [51, 52])
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    number = _cleanup_re.sub('/', clean(number).upper().strip())
+    number = _cleanup_re.sub('/', clean(number).upper())
     # remove optional slash between first letter and county digits
     if number[1:2] == '/':
         number = number[:1] + number[2:]

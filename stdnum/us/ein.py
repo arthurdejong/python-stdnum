@@ -55,7 +55,7 @@ _ein_re = re.compile(r'^(?P<area>[0-9]{2})-?(?P<group>[0-9]{7})$')
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, '-').strip()
+    return clean(number, '-')
 
 
 def get_campus(number: str) -> str:
@@ -71,7 +71,7 @@ def get_campus(number: str) -> str:
 def validate(number: str) -> str:
     """Check if the number is a valid EIN. This checks the length, groups and
     formatting if it is present."""
-    match = _ein_re.search(clean(number, '').strip())
+    match = _ein_re.search(clean(number, ''))
     if not match:
         raise InvalidFormat()
     get_campus(number)  # raises exception for unknown campus

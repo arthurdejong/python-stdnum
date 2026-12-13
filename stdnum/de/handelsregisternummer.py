@@ -611,7 +611,7 @@ _formats = [
 def _split(number: str) -> tuple[str, str, str, str | None]:
     """Split the number into a court, registry, register number and
     optionally qualifier."""
-    number = clean(number).strip()
+    number = clean(number)
     for fmt in _formats:
         m = re.match(fmt, number, flags=re.I | re.U)
         if m:

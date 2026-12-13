@@ -52,7 +52,7 @@ from stdnum.util import clean, isdigits
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    number = clean(number, ' -').upper().strip()
+    number = clean(number, ' -').upper()
     if number.startswith('ES'):
         number = number[2:]
     return number

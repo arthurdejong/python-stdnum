@@ -51,7 +51,7 @@ from stdnum.util import clean, isdigits
 def compact(number: str) -> str:
     """Convert the ISNI to the minimal representation. This strips the number
     of any valid ISNI separators and removes surrounding whitespace."""
-    return clean(number, ' -').strip().upper()
+    return clean(number, ' -').upper()
 
 
 def validate(number: str) -> str:

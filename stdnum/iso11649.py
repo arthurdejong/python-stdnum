@@ -53,7 +53,7 @@ from stdnum.util import clean
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any invalid separators and removes surrounding whitespace."""
-    return clean(number, ' -.,/:').upper().strip()
+    return clean(number, ' -.,/:').upper()
 
 
 def validate(number: str) -> str:

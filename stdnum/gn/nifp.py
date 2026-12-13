@@ -55,7 +55,7 @@ def compact(number: str) -> str:
     This strips the number of any valid separators and removes surrounding
     whitespace.
     """
-    return clean(number, ' -').strip()
+    return clean(number, ' -')
 
 
 def validate(number: str) -> str:

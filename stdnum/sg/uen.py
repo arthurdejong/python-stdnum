@@ -81,7 +81,7 @@ def compact(number: str) -> str:
     also replaces the whitespace in UEN for foreign companies with
     zeroes.
     """
-    return clean(number).upper().strip()
+    return clean(number).upper()
 
 
 def calc_business_check_digit(number: str) -> str:

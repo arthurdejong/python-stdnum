@@ -69,7 +69,7 @@ _valid_states = set('''
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips
     surrounding whitespace and separation dash."""
-    return clean(number, '-_ ').upper().strip()
+    return clean(number, '-_ ').upper()
 
 
 def get_birth_date(number: str) -> datetime.date:

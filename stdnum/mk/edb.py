@@ -53,7 +53,7 @@ def compact(number: str) -> str:
     This strips the number of any valid separators and removes surrounding
     whitespace.
     """
-    number = clean(number, ' -').upper().strip()
+    number = clean(number, ' -').upper()
     # First two are ASCII, second two are Cyrillic
     for prefix in ('MK', 'МК'):
         if number.startswith(prefix):

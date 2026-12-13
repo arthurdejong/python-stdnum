@@ -65,7 +65,7 @@ _hetu_re = re.compile(r'^(?P<day>[0123]\d)(?P<month>[01]\d)(?P<year>\d\d)'
 def compact(number: str) -> str:
     """Convert the HETU to the minimal representation. This strips
     surrounding whitespace and converts it to upper case."""
-    return clean(number, '').upper().strip()
+    return clean(number, '').upper()
 
 
 def _calc_checksum(number: str) -> str:

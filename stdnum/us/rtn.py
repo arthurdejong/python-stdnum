@@ -49,7 +49,7 @@ from stdnum.util import clean, isdigits
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any surrounding whitespace."""
-    number = clean(number).strip()
+    number = clean(number)
     return number
 
 

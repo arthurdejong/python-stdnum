@@ -55,7 +55,7 @@ _alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips
     surrounding whitespace and separation dash."""
-    return clean(number, ' ').upper().strip()
+    return clean(number, ' ').upper()
 
 
 def calc_check_digit(number: str) -> str:

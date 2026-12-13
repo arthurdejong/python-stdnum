@@ -58,7 +58,7 @@ if TYPE_CHECKING:  # pragma: no cover (typechecking only import)
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips
     surrounding whitespace and separators."""
-    number = clean(number, ' -.').strip().upper()
+    number = clean(number, ' -.').upper()
     if len(number) == 9 and isdigits(number):
         number = 'CHE' + number
     return number

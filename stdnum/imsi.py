@@ -46,7 +46,7 @@ from stdnum.util import clean, isdigits
 def compact(number: str) -> str:
     """Convert the IMSI number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, ' -').strip().upper()
+    return clean(number, ' -').upper()
 
 
 def split(number: str) -> tuple[str, ...]:

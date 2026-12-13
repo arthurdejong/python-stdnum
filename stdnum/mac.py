@@ -55,7 +55,7 @@ _mac_re = re.compile('^([0-9a-f]{2}:){5}[0-9a-f]{2}$')
 
 def compact(number: str) -> str:
     """Convert the MAC address to the minimal, consistent representation."""
-    number = clean(number, ' ').strip().lower().replace('-', ':')
+    number = clean(number, ' ').lower().replace('-', ':')
     # zero-pad single-digit elements
     return ':'.join('0' + n if len(n) == 1 else n for n in number.split(':'))
 

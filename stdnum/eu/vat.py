@@ -82,7 +82,7 @@ def _get_cc_module(cc: str) -> NumberValidationModule | None:
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    number = clean(number, '').upper().strip()
+    number = clean(number, '').upper()
     cc = number[:2]
     module = _get_cc_module(cc)
     if not module:
@@ -96,7 +96,7 @@ def compact(number: str) -> str:
 def validate(number: str) -> str:
     """Check if the number is a valid VAT number. This performs the
     country-specific check for the number."""
-    number = clean(number, '').upper().strip()
+    number = clean(number, '').upper()
     cc = number[:2]
     module = _get_cc_module(cc)
     if not module:

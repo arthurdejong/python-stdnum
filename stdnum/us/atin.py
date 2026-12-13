@@ -48,13 +48,13 @@ _atin_re = re.compile(r'^[0-9]{3}-?[0-9]{2}-?[0-9]{4}$')
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, '-').strip()
+    return clean(number, '-')
 
 
 def validate(number: str) -> str:
     """Check if the number is a valid ATIN. This checks the length and
     formatting if it is present."""
-    match = _atin_re.search(clean(number, '').strip())
+    match = _atin_re.search(clean(number, ''))
     if not match:
         raise InvalidFormat()
     # sadly, no more information on ATIN number validation was found

@@ -77,13 +77,13 @@ _ssn_blacklist = set(('078-05-1120', '457-55-5462', '219-09-9999'))
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, '-').strip()
+    return clean(number, '-')
 
 
 def validate(number: str) -> str:
     """Check if the number is a valid SSN. This checks the length, groups and
     formatting if it is present."""
-    match = _ssn_re.search(clean(number, '').strip())
+    match = _ssn_re.search(clean(number, ''))
     if not match:
         raise InvalidFormat()
     area = match.group('area')

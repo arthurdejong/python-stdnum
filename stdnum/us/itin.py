@@ -66,13 +66,13 @@ _allowed_groups = set((str(x) for x in range(70, 100) if x not in (89, 93)))
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, '-').strip()
+    return clean(number, '-')
 
 
 def validate(number: str) -> str:
     """Check if the number is a valid ITIN. This checks the length, groups
     and formatting if it is present."""
-    match = _itin_re.search(clean(number, '').strip())
+    match = _itin_re.search(clean(number, ''))
     if not match:
         raise InvalidFormat()
     area = match.group('area')

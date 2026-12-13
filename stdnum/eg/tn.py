@@ -80,7 +80,7 @@ def compact(number: str) -> str:
     This strips the number of any valid separators and removes surrounding
     whitespace. It also converts arabic numbers.
     """
-    return ''.join((_ARABIC_NUMBERS_MAP.get(c, c) for c in clean(number, ' -/').strip()))
+    return ''.join((_ARABIC_NUMBERS_MAP.get(c, c) for c in clean(number, ' -/')))
 
 
 def validate(number: str) -> str:

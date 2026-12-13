@@ -54,7 +54,7 @@ _alphabet = '0123456789BCDFGHJKLMNPQRSTVWXZ'
 def compact(number: str) -> str:
     """Convert the UPI to its minimal representation. This strips spaces and
     removes surrounding whitespace."""
-    return clean(number, ' ').strip().upper()
+    return clean(number, ' ').upper()
 
 
 def calc_check_digit(number: str) -> str:

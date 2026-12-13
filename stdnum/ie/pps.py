@@ -65,7 +65,7 @@ pps_re = re.compile(r'^\d{7}[A-W][ABHWTX]?$')
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    return clean(number, ' -').upper().strip()
+    return clean(number, ' -').upper()
 
 
 def validate(number: str) -> str:

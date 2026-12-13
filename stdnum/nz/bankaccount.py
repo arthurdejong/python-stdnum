@@ -87,7 +87,7 @@ _moduli = {
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    parts = clean(number).strip().replace(' ', '-').split('-')
+    parts = clean(number).replace(' ', '-').split('-')
     if len(parts) == 4:
         # zero pad the different sections if they are found
         lengths = (2, 4, 7, 3)

@@ -48,7 +48,7 @@ _hex_alphabet = '0123456789ABCDEF'
 def _cleanup(number: str) -> str:
     """Remove any grouping information from the number and removes surrounding
     whitespace."""
-    return clean(number, ' -').strip().upper()
+    return clean(number, ' -').upper()
 
 
 def _ishex(number: str) -> bool:

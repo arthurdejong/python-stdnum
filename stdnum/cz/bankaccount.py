@@ -61,7 +61,7 @@ _bankaccount_re = re.compile(
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace."""
-    number = clean(number).strip()
+    number = clean(number)
     match = _bankaccount_re.match(number)
     if match:
         # zero-pad valid numbers

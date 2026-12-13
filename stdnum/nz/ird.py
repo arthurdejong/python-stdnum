@@ -52,7 +52,7 @@ from stdnum.util import clean, isdigits
 
 def compact(number: str) -> str:
     """Convert the number to the minimal representation."""
-    number = clean(number, ' -').upper().strip()
+    number = clean(number, ' -').upper()
     if number.startswith('NZ'):
         return number[2:]
     return number

@@ -63,7 +63,7 @@ def compact(number: str) -> str:
     This strips the number of any valid separators and removes surrounding
     whitespace. Also adds padding zeroes if necessary.
     """
-    number = clean(number, ' ').upper().strip()
+    number = clean(number, ' ').upper()
     parts = number.split('-')
     if len(parts) == 3:
         # Pad each group with zeroes

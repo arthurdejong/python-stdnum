@@ -56,7 +56,7 @@ def _get_cc_module(cc: str) -> NumberValidationModule | None:
 def compact(number: str) -> str:
     """Convert the number to the minimal representation. This strips the number
     of any valid separators and removes surrounding whitespace."""
-    number = clean(number, ' ').upper().strip()
+    number = clean(number, ' ').upper()
     if len(number) < 13:
         number = number[:2] + number[2:].zfill(11)
     return number

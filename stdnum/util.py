@@ -192,7 +192,7 @@ def clean(number: str, deletechars: str = '') -> str:
     except Exception:  # noqa: B902
         raise InvalidFormat()
     number = _clean_chars(number)
-    return ''.join(x for x in number if x not in deletechars)
+    return ''.join(x for x in number if x not in deletechars).strip()
 
 
 def isdigits(number: str) -> bool:
