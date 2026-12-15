@@ -1,0 +1,81 @@
+test_uy_ci.doctest - more detailed doctests for stdnum.uy.ci module
+
+Copyright (C) 2026 Bruno Cencio
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains more detailed doctests for the stdnum.uy.ci module. It
+tries to test more corner cases and detailed functionality that is not really
+useful as module documentation.
+
+>>> from stdnum.uy import ci
+
+
+Tests for some corner cases.
+
+>>> ci.validate('1.234.567-2')
+'12345672'
+>>> ci.validate(' 1234567-2 ')
+'12345672'
+>>> ci.validate('1 234 567 2')
+'12345672'
+>>> ci.validate('345.678-7')  # older number with one digit less
+'3456787'
+>>> ci.format('3456787')
+'345.678-7'
+>>> ci.format('45678905')
+'4.567.890-5'
+>>> ci.calc_check_digit('1234567')
+'2'
+>>> ci.calc_check_digit('345678')
+'7'
+>>> ci.validate('1.234.567-A')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> ci.validate('345.678')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> ci.validate('12.345.678-9')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> ci.validate('4.567.890-6')
+Traceback (most recent call last):
+    ...
+InvalidChecksum: ...
+>>> ci.is_valid('1.234.567-2')
+True
+>>> ci.is_valid('1.234.567-0')
+False
+
+
+These numbers were calculated with the check digit algorithm and should be
+replaced by real numbers before merging (see CONTRIBUTING.md).
+
+>>> numbers = '''
+...
+... 1.000.000-8
+... 1.234.567-2
+... 2.222.222-2
+... 345.678-7
+... 4.567.890-5
+... 5.000.001-6
+... 9.999.999-9
+...
+... '''
+>>> [x for x in numbers.splitlines() if x and not ci.is_valid(x)]
+[]
