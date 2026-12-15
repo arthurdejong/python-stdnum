@@ -1,0 +1,55 @@
+test_compact_whitespace.doctest - numbers survive surrounding whitespace
+
+Copyright (C) 2026 M J Anthony
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains tests to check that the compact() functions of the
+number modules remove surrounding whitespace of any kind (not just spaces)
+so values with a trailing newline or tab, as often found in pasted text or
+files, are still recognised as valid numbers.
+
+Check that clean() correctly strips all whitespace.
+
+>>> from stdnum.util import clean
+>>> clean('\t 123-456 \r\n')
+'123-456'
+>>> clean(' 123 456 ', ' ')
+'123456'
+
+
+Check the compact() function of various modules.
+
+>>> import importlib
+>>> numbers = {
+...     'stdnum.at.vnr': '1237010180',
+...     'stdnum.az.voen': '1401555071',
+...     'stdnum.ch.esr': '210000000003139471430009017',
+...     'stdnum.dz.nif': '416001000000007',
+...     'stdnum.gh.tin': 'C0000803561',
+...     'stdnum.ma.ice': '001561191000066',
+...     'stdnum.me.pib': '02655284',
+...     'stdnum.no.fodselsnummer': '15108695088',
+...     'stdnum.ru.ogrn': '1022200525819',
+...     'stdnum.se.personnummer': '8803200016',
+...     'stdnum.tn.mf': '1282182W',
+...     'stdnum.za.idnr': '7503305044089',
+... }
+>>> for name, number in sorted(numbers.items()):
+...     module = importlib.import_module(name)
+...     assert module.is_valid(number), name
+...     for padded in (number + '\n', ' \t' + number + '\r\n'):
+...         assert module.compact(padded) == module.compact(number), name
+...         assert module.is_valid(padded), name
