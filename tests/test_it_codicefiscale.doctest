@@ -109,6 +109,10 @@ Test getting the gender.
 'M'
 >>> codicefiscale.get_gender('MAILCU91A25F839D')
 'M'
+>>> codicefiscale.get_gender('RSSMRAQRCMNFNLRG')  # letters for digits
+'M'
+>>> codicefiscale.get_gender('CNTCHR83TQMDVSVX')  # letters for digits
+'F'
 >>> codicefiscale.get_gender('00743110157')  # only for personal numbers
 Traceback (most recent call last):
     ...

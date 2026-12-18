@@ -143,7 +143,8 @@ def get_gender(number: str) -> str:
     number = compact(number)
     if len(number) != 16:
         raise InvalidComponent()
-    return 'M' if int(number[9:11]) < 32 else 'F'
+    day = _date_digits[number[9]] * 10 + _date_digits[number[10]]
+    return 'M' if day < 32 else 'F'
 
 
 def validate(number: str) -> str:
