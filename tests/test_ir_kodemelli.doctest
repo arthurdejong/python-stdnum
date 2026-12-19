@@ -76,6 +76,19 @@ InvalidComponent: ...
 False
 
 
+Numbers that consist of a single repeated digit satisfy the checksum but are
+not valid codes.
+
+>>> kodemelli.calc_check_digit('111111111')
+'1'
+>>> kodemelli.validate('1111111111')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> [kodemelli.is_valid(str(digit) * 10) for digit in range(10)]
+[False, False, False, False, False, False, False, False, False, False]
+
+
 The national identity code is also available as the personal ID of Iran.
 
 >>> from stdnum.ir import personalid

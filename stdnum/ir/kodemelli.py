@@ -89,6 +89,9 @@ def validate(number: str) -> str:
         raise InvalidLength()
     if number[3:9] == '000000':
         raise InvalidComponent()
+    if len(set(number)) == 1:
+        # a single repeated digit satisfies the checksum but is not a code
+        raise InvalidFormat()
     if calc_check_digit(number[:-1]) != number[-1]:
         raise InvalidChecksum()
     return number
