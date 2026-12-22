@@ -123,4 +123,5 @@ def is_valid(number: str, revision: str = DEFAULT_REVISION) -> bool:
 
 def format(number: str) -> str:
     """Reformat the number to the standard presentation format."""
+    number = compact(number)
     return '.'.join((number[:2], number[2:])).strip('.')

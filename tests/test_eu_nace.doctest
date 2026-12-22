@@ -42,3 +42,15 @@ Some number are new in revision 2.1
 Traceback (most recent call last):
     ...
 InvalidComponent: ...
+
+
+Formatting a number that already has a separator should not add another one.
+
+>>> nace.format('01.11')
+'01.11'
+>>> nace.format('011')
+'01.1'
+>>> nace.format('01')
+'01'
+>>> nace.format('A')
+'A'
