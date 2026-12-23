@@ -43,6 +43,8 @@ More information:
 {'01': '38425876095074'}
 >>> validate('(17)181119(01)38425876095074(37)1')
 '013842587609507417181119371'
+>>> format('171811190138425876095074371')
+'(01)38425876095074(17)181119(37)1'
 """
 
 from __future__ import annotations
@@ -325,7 +327,7 @@ def validate(number: str, separator: str = '') -> str:
     provided number and for encoding the returned number.
     """
     try:
-        return encode(info(number, separator), separator)
+        number = encode(info(number, separator), separator)
     except ValidationError:
         raise
     except Exception:  # noqa: B902
@@ -334,6 +336,9 @@ def validate(number: str, separator: str = '') -> str:
         # (the info() and encode() functions expect some semblance of valid
         # input)
         raise InvalidFormat()
+    if len(number) > 48:
+        raise InvalidLength()
+    return number
 
 
 def is_valid(number: str, separator: str = '') -> bool:
@@ -342,3 +347,15 @@ def is_valid(number: str, separator: str = '') -> bool:
         return bool(validate(number))
     except ValidationError:
         return False
+
+
+def format(number: str, separator: str = '') -> str:
+    """Check if the number provided is a valid GS1-128.
+
+    This checks formatting of the number and values and returns a stable
+    representation.
+
+    If a separator is provided it will be used as FNC1 for both parsing the
+    provided number and for encoding the returned number.
+    """
+    return encode(info(number, separator), separator, parentheses=True)
