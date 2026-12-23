@@ -29,6 +29,8 @@ program identifier and reference number).
 '123026635'
 >>> bn.validate('12302 6635 RC 0001')
 '123026635RC0001'
+>>> bn.validate('12302 6635 RZ 0001')  # information returns
+'123026635RZ0001'
 >>> bn.validate('12302 6635 AA 0001')  # only some values allowed
 Traceback (most recent call last):
     ...
@@ -55,6 +57,13 @@ These have been found online and should all be valid numbers.
 ... 100457266RC0001
 ... 101007961RC0001
 ... 101060390RC0001
+... 106966591RR0001
+... 107868705RR0001
+... 108084419RR0001
+... 118829803RR0001
+... 118838937RR0001
+... 119035988RR0001
+... 119219814RR0001
 ... 123025645RC0001
 ... 123026635RC0001
 ... 123222911RC0001

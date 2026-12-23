@@ -25,6 +25,7 @@ number) to form a program account (or BN15).
 More information:
 
 * https://www.canada.ca/en/services/taxes/business-number.html
+* https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/operating-a-registered-charity/registration-number.html
 * https://www.ic.gc.ca/app/scr/cc/CorporationsCanada/fdrlCrpSrch.html?locale=en_CA/
 
 >>> validate('12302 6635')
@@ -39,13 +40,24 @@ InvalidChecksum: ...
 Traceback (most recent call last):
     ...
 InvalidFormat: ...
-"""
+"""  # noqa: E501
 
 from __future__ import annotations
 
 from stdnum import luhn
 from stdnum.exceptions import *
 from stdnum.util import clean, isdigits
+
+
+# The two letters that show what kind of program account it is.
+_program_identifiers = (
+    'RC',  # corporation income tax
+    'RM',  # import-export
+    'RP',  # payroll deductions
+    'RR',  # registered charity
+    'RT',  # GST/HST
+    'RZ',  # information returns
+)
 
 
 def compact(number: str) -> str:
@@ -64,7 +76,7 @@ def validate(number: str) -> str:
         raise InvalidFormat()
     luhn.validate(number[:9])
     if len(number) == 15:
-        if number[9:11] not in ('RC', 'RM', 'RP', 'RT'):
+        if number[9:11] not in _program_identifiers:
             raise InvalidComponent()
         if not isdigits(number[11:]):
             raise InvalidFormat()
