@@ -22,7 +22,7 @@ invalid junk.
 
 >>> testvalues = (
 ...     None, '*&^%$', '', 0, False, object(), 'Z', 'QQ', '3', '€', '€'.encode('utf-8'),
-...     '😴', '¥', '3²', 'ⅷ', '⑱', '᭓', b'\xc2\xb2'.decode('utf-8'))
+...     '😴', '¥', '3²', 'ⅷ', '⑱', '᭓', b'\xc2\xb2'.decode('utf-8'), b'\x00\x99\x00')
 >>> from stdnum.util import get_number_modules
 
 Go over each module and try every value.

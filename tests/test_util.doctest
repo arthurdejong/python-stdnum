@@ -58,6 +58,15 @@ text and text copy-pasted from other applications.
 '07-85 73'
 
 
+The clean function will also impose a maxium length on the input number to
+avoid expensive validation of clearly invalid data.
+
+>>> clean(10000 * '0')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+
+
 The isdigits() function is used to replace the str.isdigit() function which
 will also return True for all kinds on non-ASCII digits.
 

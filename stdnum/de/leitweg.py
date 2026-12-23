@@ -44,6 +44,7 @@ import re
 
 from stdnum.exceptions import *
 from stdnum.iso7064 import mod_97_10
+from stdnum.util import clean
 
 
 _pattern = re.compile(r'[0-9]{2,12}(-[0-9A-Z]{,30})?-[0-9]{2}')
@@ -54,7 +55,7 @@ def compact(number: str) -> str:
     Convert the number to the minimal representation. This strips the
     number of any valid separators and removes surrounding whitespace.
     """
-    return number.upper()  # no valid separators, dashes part of the format
+    return clean(number).upper()  # no valid separators, dashes part of the format
 
 
 def validate(number: str) -> str:

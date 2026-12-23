@@ -174,13 +174,11 @@ _char_map = dict(_mk_char_map({
 }))
 
 
-def _clean_chars(number: str) -> str:
-    """Replace various Unicode characters with their ASCII counterpart."""
-    return ''.join(_char_map.get(x, x) for x in number)
-
-
-def clean(number: str, deletechars: str = '') -> str:
+def clean(number: str, deletechars: str = '', max_length: int = 1024) -> str:
     """Remove the specified characters from the supplied number.
+
+    This also replaces some Unicode code points with their ASCII equivalent counterpart
+    and does a very basic length check (on the total input format).
 
     >>> clean('123-456:78 9', ' -:')
     '123456789'
@@ -188,11 +186,13 @@ def clean(number: str, deletechars: str = '') -> str:
     '1-2-3-4'
     """
     try:
-        number = ''.join(x for x in number)
+        if len(number) > max_length:
+            raise InvalidLength()
+        return ''.join(x for x in (_char_map.get(x, x) for x in number) if x not in deletechars).strip()
+    except InvalidLength:
+        raise
     except Exception:  # noqa: B902
         raise InvalidFormat()
-    number = _clean_chars(number)
-    return ''.join(x for x in number if x not in deletechars).strip()
 
 
 def isdigits(number: str) -> bool:
