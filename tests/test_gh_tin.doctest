@@ -100,3 +100,12 @@ These have been found online and should all be valid numbers.
 ... '''
 >>> [x for x in numbers.splitlines() if x and not tin.is_valid(x)]
 []
+
+
+A letter where the check digit is calculated is an invalid format rather than
+a crash.
+
+>>> tin.validate('C00A0803561')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
