@@ -1,0 +1,104 @@
+test_ml_nif.doctest - more detailed doctests for stdnum.ml.nif module
+
+Copyright (C) 2026 Niass
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains more detailed doctests for the stdnum.ml.nif module. It
+tries to test more corner cases and detailed functionality that is not really
+useful as module documentation.
+
+>>> from stdnum.ml import nif
+
+
+Tests for some corner cases. The first number is the example from the DGI
+document.
+
+>>> nif.validate('071012345M')
+'071012345M'
+>>> nif.validate('087800040B')
+'087800040B'
+>>> nif.validate(' 087800040 b ')
+'087800040B'
+>>> nif.validate('08780004B')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> nif.validate('0878000401')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> nif.validate('08780004XB')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> nif.validate('087800040O')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> nif.format('087800040 b')
+'087800040B'
+
+
+
+These are numbers of companies from the EITI reports for Mali and should all
+be valid numbers.
+
+>>> numbers = '''
+...
+... 011000449G
+... 011007813X
+... 021000045E
+... 025001397B
+... 025017795N
+... 081102335F
+... 081104190G
+... 081120075R
+... 081130245K
+... 082103226J
+... 082203924D
+... 082209843Y
+... 082211539B
+... 082230521F
+... 082235217A
+... 083201526E
+... 083317915A
+... 083333252C
+... 083333719J
+... 084109806V
+... 084116322J
+... 084119665G
+... 084126000X
+... 084130185L
+... 085102342X
+... 085127449J
+... 085132582Y
+... 086115707F
+... 086136670H
+... 086139476F
+... 087800064P
+... 087800133H
+... 087800251N
+... 087800469G
+... 087800492H
+... 087800566G
+... 087800635A
+... 087800673R
+... 087800776J
+... 087800848K
+...
+... '''
+>>> [x for x in numbers.splitlines() if x and not nif.is_valid(x)]
+[]
