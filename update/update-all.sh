@@ -19,3 +19,4 @@ set -x
 ./my_bp.py > ../stdnum/my/bp.dat
 ./nz_banks.py > ../stdnum/nz/banks.dat
 ./oui.py > ../stdnum/oui.dat
+./id_loc.py > ../stdnum/id/loc.dat
