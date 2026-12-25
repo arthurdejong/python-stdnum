@@ -1,0 +1,103 @@
+test_orcid.doctest - more detailed doctests for the stdnum.orcid module
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains more detailed doctests for the stdnum.orcid module. It
+tries to test more corner cases and detailed functionality that is not really
+useful as module documentation.
+
+>>> from stdnum import orcid
+>>> from stdnum.exceptions import *
+
+
+Separators, the URL prefix and surrounding whitespace are removed:
+
+>>> orcid.compact(' 0000 0002 1825 0097 ')
+'0000000218250097'
+>>> orcid.compact('http://orcid.org/0000-0002-1825-0097')
+'0000000218250097'
+>>> orcid.compact('orcid.org/0000-0002-1694-233x')
+'000000021694233X'
+
+Any number with a correct ISNI check digit is accepted, also outside the
+blocks ORCID typically assigns iDs from (see the module documentation):
+
+>>> orcid.is_valid('0000-0001-2281-955X')
+True
+>>> orcid.is_valid('0009-0000-0000-0009')  # calculated, not from the registry
+True
+
+
+The prefix is matched case-insensitively and only in ASCII:
+
+>>> orcid.is_valid('HTTPS://ORCID.ORG/0000-0002-1694-233x')
+True
+>>> orcid.is_valid('https://orc\u0131d.org/0000-0002-1825-0097')
+False
+
+
+The prefix is recognised before separators are removed, so 'or-cid.org' is
+not accepted. Input that still has a slash after the prefix (an unknown or a
+repeated prefix) is only stripped, so it stays invalid and
+compact() gives the same result when applied again:
+
+>>> for n in ('https://or-cid.org/0000-0002-1825-0097',
+...           'https://orcid.org/https://orcid.org/0000-0002-1825-0097'):
+...     print(orcid.compact(n), orcid.compact(orcid.compact(n)) == orcid.compact(n), orcid.is_valid(n))
+https://or-cid.org/0000-0002-1825-0097 True False
+https://orcid.org/https://orcid.org/0000-0002-1825-0097 True False
+
+
+Other validation failures:
+
+>>> orcid.validate('0000-0002-1825-009')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> orcid.validate('0000-0002-1825-009A')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> orcid.validate('0000-0002-1825-0098')
+Traceback (most recent call last):
+    ...
+InvalidChecksum: ...
+>>> orcid.is_valid('0000-0002-1825-0098')
+False
+
+
+Formatting:
+
+>>> orcid.format('000000021694233X')
+'0000-0002-1694-233X'
+>>> orcid.format('https://orcid.org/0000-0002-1825-0097')
+'0000-0002-1825-0097'
+
+Extra characters are not dropped silently, so the result is still invalid:
+
+>>> orcid.format('00000002182500978')
+'0000-0002-1825-0097-8'
+>>> orcid.is_valid(orcid.format('00000002182500978'))
+False
+
+
+These are the example iDs from the ORCID documentation (see the link in the
+module):
+
+>>> for n in ('0000-0002-1825-0097', '0000-0001-5109-3700', '0000-0002-1694-233X'):
+...     print(n, orcid.is_valid(n))
+0000-0002-1825-0097 True
+0000-0001-5109-3700 True
+0000-0002-1694-233X True
