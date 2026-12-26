@@ -80,6 +80,10 @@ For OGRNIP only take the last digit of the remainder.
 
 >>> ogrn.validate('304500116000180')
 '304500116000180'
+>>> ogrn.validate('398386756508891')
+'398386756508891'
+>>> ogrn.validate('316774600000162')
+'316774600000162'
 >>> ogrn.calc_check_digit('398386756508891')
 '1'
 >>> ogrn.is_valid('316774600000162')
