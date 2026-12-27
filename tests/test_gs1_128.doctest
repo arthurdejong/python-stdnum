@@ -164,6 +164,19 @@ We an decode date files from various formats.
 {'7251': datetime.datetime(1980, 7, 15, 14, 30)}
 
 
+Some formats have an optional part (a minus sign or extra digits) or use the
+Z (base64url) character set.
+
+>>> pprint.pprint(gs1_128.info('(4330)000020-'))
+{'4330': '000020-'}
+>>> pprint.pprint(gs1_128.info('(4331)000400|(4333)000020-', separator='|'))
+{'4331': '000400', '4333': '000020-'}
+>>> pprint.pprint(gs1_128.info('(8043)89012345678901234567'))
+{'8043': '89012345678901234567'}
+>>> pprint.pprint(gs1_128.info('(8030)Ab1-_9'))
+{'8030': 'Ab1-_9'}
+
+
 While the compact() function can clean up the number somewhat the validate()
 function calls info() and then encode() to ensure an even more compact and
 consistent format.
