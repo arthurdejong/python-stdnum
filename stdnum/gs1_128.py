@@ -166,8 +166,10 @@ def _encode_value(ai: str, fmt: str, _type: str, value: object) -> tuple[str, st
 
 def _max_length(fmt: str) -> int:
     """Determine the maximum length based on the format."""
+    # Use the last number of every part (N6, X..20, N1..N2), a part without a
+    # number is a single character ([-])
     return sum(
-        int(re.match(r'^[NXY][0-9]*?[.]*([0-9]+)[\[\]]?$', x).group(1))  # type: ignore[misc, union-attr]
+        int((re.findall(r'\d+', x) or [1])[-1])
         for x in fmt.split('+')
     )
 
