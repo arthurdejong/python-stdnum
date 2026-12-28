@@ -1,0 +1,219 @@
+test_sa_vat.doctest - more detailed doctests for the stdnum.sa.vat module
+
+Copyright (C) 2026 Mohamed Abdelbaky
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains more detailed doctests for the stdnum.sa.vat module. It
+tries to test more corner cases and detailed functionality that is not
+really useful as module documentation.
+
+>>> from stdnum.sa import vat
+>>> from stdnum.exceptions import *
+
+
+The number may be written with spaces or hyphens and with Arabic-Indic or
+Persian digits.
+
+>>> vat.validate(' 300 000 699 600 003 ')
+'300000699600003'
+>>> vat.validate('300000-699600-003')
+'300000699600003'
+>>> vat.validate('٣٠٠٠٠٠٦٩٩٦٠٠٠٠٣')
+'300000699600003'
+>>> vat.validate('۳۰۰۰۰۰۶۹۹۶۰۰۰۰۳')
+'300000699600003'
+>>> vat.compact('٣٠٠ ٠٠٠ ٦٩٩ ٦٠٠ ٠٠٣')
+'300000699600003'
+
+
+The number of a VAT group has a 1 as its eleventh digit.
+
+>>> vat.validate('300000316410003')
+'300000316410003'
+
+
+Tests for some corner cases.
+
+>>> vat.validate('30000069960000A')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> vat.validate('')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> vat.validate('30000069960003')  # 14 digits
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> vat.validate('3000006996')  # only the ten-digit TIN
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> vat.validate('200000699600003')  # does not start with 3
+Traceback (most recent call last):
+    ...
+InvalidComponent: ...
+>>> vat.validate('300000699600004')  # does not end with 3
+Traceback (most recent call last):
+    ...
+InvalidComponent: ...
+>>> vat.validate('300000699700003')
+Traceback (most recent call last):
+    ...
+InvalidChecksum: ...
+>>> vat.is_valid('300000699600003')
+True
+>>> vat.is_valid('300000699700003')
+False
+
+
+The rule gives 10 for the first of these numbers and 0 for the second. No
+real number with a 0 as its check digit has been seen, so it is not known
+which of the two exist and both are accepted. These numbers are made up.
+
+>>> vat.calc_check_digit('300000004')
+'0'
+>>> vat.validate('300000004000003')
+'300000004000003'
+>>> vat.calc_check_digit('300000050')
+'0'
+>>> vat.validate('300000050000003')
+'300000050000003'
+
+
+This number was given as an example in the request to support Saudi numbers.
+See https://github.com/arthurdejong/python-stdnum/issues/103
+
+>>> vat.validate('300015047800003')
+'300015047800003'
+
+
+The number is also supported by the vatin module.
+
+>>> from stdnum import vatin
+>>> vatin.validate('SA300000699600003')
+'SA300000699600003'
+
+
+These have been found online and should all be valid numbers.
+
+>>> numbers = '''
+...
+... 300000316410003
+... 300000603210003
+... 300000609300003
+... 300000619700003
+... 300000699600003
+... 300002621100003
+... 300002773210003
+... 300007361200003
+... 300045859100003
+... 300046644300003
+... 300047648300003
+... 300047667900003
+... 300049782100003
+... 300050069310003
+... 300053637100003
+... 300054031910003
+... 300054062100003
+... 300054684710003
+... 300054954310003
+... 300055259100003
+... 300056615900003
+... 300065114300003
+... 300065387200003
+... 300080564300003
+... 300099485200003
+... 300102207700003
+... 300149066610003
+... 300153469600003
+... 300153475200003
+... 300162165300003
+... 300168064900003
+... 300182458100003
+... 300189677400003
+... 300189773600003
+... 300208172900003
+... 300258669600003
+... 300291415100003
+... 300291425500003
+... 300351061610003
+... 300397426100003
+... 300406239700003
+... 300425064700003
+... 300430528600003
+... 300468781910003
+... 300500697300003
+... 300508804500003
+... 300531087100003
+... 300535787600003
+... 300567473700003
+... 300606466700003
+... 300706415500003
+... 300809399900003
+... 300809586800003
+... 300912592800003
+... 300993275800003
+... 301111481900003
+... 301119479100003
+... 301221366400003
+... 301244989910003
+... 301245088800003
+... 301302385100003
+... 301329257300003
+... 301373268500003
+... 302006642900003
+... 310020810300003
+... 310054689100003
+... 310068763800003
+... 310104295700003
+... 310116845300003
+... 310128008100003
+... 310128691600003
+... 310139459500003
+... 310145453800003
+... 310148975200003
+... 310208914900003
+... 310237532710003
+... 310275592100003
+... 310286529600003
+... 310339245200003
+... 310364401900003
+... 310370705700003
+... 310399136900003
+... 310458634800003
+... 310488524900003
+... 310519294600003
+... 310534949600003
+... 310572334100003
+... 310581556200003
+... 310669105700003
+... 310770636310003
+... 310798729500003
+... 310809801200003
+... 310916161500003
+... 310924542500003
+... 310985179200003
+... 311218809300003
+... 311225653900003
+... 311445755700003
+... 311629150100003
+... 311778443900003
+...
+... '''
+>>> [x for x in numbers.splitlines() if x and not vat.is_valid(x)]
+[]
