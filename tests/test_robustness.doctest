@@ -31,3 +31,13 @@ Go over each module and try every value.
 ...     results = [ x for x in testvalues if mod.is_valid(x) != False ]
 ...     if results:
 ...         print(mod.__name__, results)
+
+
+Go over each module and try numbers of several lengths with a line break
+before the last digit.
+
+>>> testvalues = [(n * '1') + '\n' + '1' for n in range(1, 20)]
+>>> for mod in get_number_modules():
+...     results = [x for x in testvalues if mod.is_valid(x) not in (True, False)]
+...     if results:
+...         print(mod.__name__, results)

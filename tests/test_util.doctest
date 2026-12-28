@@ -84,6 +84,12 @@ True
 False
 
 
+A line break at the end is not a digit either.
+
+>>> isdigits('123\n')
+False
+
+
 The get_module_name() function is used in the example WSGI application and
 release scripts to get the number's name. It should not end in a dot (even
 though the docstring subject should).
