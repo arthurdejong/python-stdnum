@@ -82,6 +82,8 @@ True
 True
 >>> isdigits(super_two)
 False
+>>> isdigits('123\n')  # line break at end is not a digit either
+False
 
 
 The get_module_name() function is used in the example WSGI application and
