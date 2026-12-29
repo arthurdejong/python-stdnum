@@ -45,32 +45,18 @@ from stdnum.iso7064 import mod_97_10
 from stdnum.util import clean
 
 
-# the valid characters we have
-_alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-
-
 def compact(number: str) -> str:
     """Convert the AT-02 number to the minimal representation. This strips
     the number of any valid separators and removes invalid characters."""
     return clean(number, ' -/?:().,\'+"').upper()
 
 
-def _to_base10(number: str) -> str:
-    """Prepare the number to its base10 representation so it can be checked
-    with the ISO 7064 Mod 97, 10 algorithm. That means excluding positions 5
-    to 7 and moving the first four digits to the end."""
-    return ''.join(str(_alphabet.index(x)) for x in number[7:] + number[:4])
-
-
 def validate(number: str) -> str:
     """Check if the number provided is a valid AT-02."""
     number = compact(number)
-    try:
-        test_number = _to_base10(number)
-    except Exception:  # noqa: B902
-        raise InvalidFormat()
-    # ensure that checksum is valid
-    mod_97_10.validate(test_number)
+    # Perform checksum validation, excluding positions 5 to 7 and moving
+    # some digits to the end
+    mod_97_10.validate(number[7:] + number[:4])
     return number
 
 
@@ -86,6 +72,4 @@ def calc_check_digits(number: str) -> str:
     """Calculate the check digits that should be put in the number to make it
     valid. Check digits in the supplied number are ignored."""
     number = compact(number)
-    # replace check digits with placeholders
-    number = ''.join((number[:2], '00', number[4:]))
-    return mod_97_10.calc_check_digits(_to_base10(number)[:-2])
+    return mod_97_10.calc_check_digits(number[7:] + number[:2])
