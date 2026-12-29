@@ -63,8 +63,6 @@ def validate(number: str) -> str:
     Check if the number provided is valid. This checks the format, state or
     federal government code, and check digits.
     """
-    if not isinstance(number, str):
-        raise InvalidFormat()
     number = compact(number)
     # 2.1 Bestandteile der Leitweg-ID
     if not 5 <= len(number) <= 46:
