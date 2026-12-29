@@ -40,6 +40,20 @@ Check valid VAT numbers for several countries with existing validation:
 'XI432525179'
 
 
+A duplicated country code is not valid, even though the country
+module itself accepts its own prefix:
+
+>>> vatin.is_valid('BE BE 0308.357.159')
+False
+>>> vatin.is_valid('BEBE0308357159')
+False
+>>> vatin.is_valid('EL EL082857563')
+False
+>>> vatin.validate('BE BE 0308.357.159')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
 Try validating invalid VAT numbers for country with validation:
 
 >>> vatin.compact('FR 40 303')
