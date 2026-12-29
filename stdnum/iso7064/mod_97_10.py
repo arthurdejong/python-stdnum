@@ -1,6 +1,6 @@
 # mod_97_10.py - functions for performing the ISO 7064 Mod 97, 10 algorithm
 #
-# Copyright (C) 2010-2022 Arthur de Jong
+# Copyright (C) 2010-2026 Arthur de Jong
 #
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
@@ -30,15 +30,20 @@ valid if the number modulo 97 is 1. As such it has two check digits.
 '08686001256515001121751'
 >>> calc_check_digits('22181321402534321446701611')
 '35'
+>>> calc_check_digits('60110516994NO')
+'05'
 """
 
 from __future__ import annotations
 
+import re
+
 from stdnum.exceptions import *
+from stdnum.util import clean
 
 
 def _to_base10(number: str) -> str:
-    """Prepare the number to its base10 representation."""
+    """Convert the number to its base10 representation."""
     return ''.join(
         str(int(x, 36)) for x in number)
 
@@ -56,11 +61,10 @@ def calc_check_digits(number: str) -> str:
 
 def validate(number: str) -> str:
     """Check whether the check digit is valid."""
-    try:
-        valid = checksum(number) == 1
-    except Exception:  # noqa: B902
+    number = clean(number, max_length=1024 * 1024)
+    if not re.match('^[0-9A-Z]+$', number):
         raise InvalidFormat()
-    if not valid:
+    if checksum(number) != 1:
         raise InvalidChecksum()
     return number
 

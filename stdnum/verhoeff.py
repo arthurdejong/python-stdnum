@@ -1,6 +1,6 @@
 # verhoeff.py - functions for performing the Verhoeff checksum
 #
-# Copyright (C) 2010-2021 Arthur de Jong
+# Copyright (C) 2010-2026 Arthur de Jong
 #
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
@@ -46,6 +46,7 @@ InvalidChecksum: ...
 from __future__ import annotations
 
 from stdnum.exceptions import *
+from stdnum.util import clean, isdigits
 
 
 # These are the multiplication and permutation tables used in the
@@ -85,13 +86,12 @@ def checksum(number: str) -> int:
 
 def validate(number: str) -> str:
     """Check if the number provided passes the Verhoeff checksum."""
+    number = clean(number, max_length=1024 * 1024)
     if not bool(number):
         raise InvalidFormat()
-    try:
-        valid = checksum(number) == 0
-    except Exception:  # noqa: B902
+    if not isdigits(number):
         raise InvalidFormat()
-    if not valid:
+    if checksum(number) != 0:
         raise InvalidChecksum()
     return number
 

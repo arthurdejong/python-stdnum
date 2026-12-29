@@ -1,6 +1,6 @@
 # luhn.py - functions for performing the Luhn and Luhn mod N algorithms
 #
-# Copyright (C) 2010-2021 Arthur de Jong
+# Copyright (C) 2010-2026 Arthur de Jong
 #
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
@@ -45,6 +45,7 @@ InvalidChecksum: ...
 from __future__ import annotations
 
 from stdnum.exceptions import *
+from stdnum.util import clean
 
 
 def checksum(number: str, alphabet: str = '0123456789') -> int:
@@ -60,13 +61,12 @@ def checksum(number: str, alphabet: str = '0123456789') -> int:
 
 def validate(number: str, alphabet: str = '0123456789') -> str:
     """Check if the number provided passes the Luhn checksum."""
+    number = clean(number, max_length=1024 * 1024)
     if not bool(number):
         raise InvalidFormat()
-    try:
-        valid = checksum(number, alphabet) == 0
-    except Exception:  # noqa: B902
+    if not all(n in alphabet for n in number):
         raise InvalidFormat()
-    if not valid:
+    if checksum(number, alphabet) != 0:
         raise InvalidChecksum()
     return number
 

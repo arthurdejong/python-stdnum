@@ -58,3 +58,12 @@ Adding a check digit to the numbers so they are all valid:
 '7'
 >>> luhn.validate('3984382462386423786482364872364827347')
 '3984382462386423786482364872364827347'
+
+
+Non-ASCII digits (here ARABIC-INDIC DIGITs) are not valid and should be
+rejected instead of being treated as the digits they look like.
+
+>>> luhn.validate('١٢٣٠')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...

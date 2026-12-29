@@ -1,6 +1,6 @@
 # mod_37_2.py - functions for performing the ISO 7064 Mod 37, 2 algorithm
 #
-# Copyright (C) 2010-2021 Arthur de Jong
+# Copyright (C) 2010-2026 Arthur de Jong
 #
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
@@ -41,6 +41,7 @@ algorithm. For example Mod 11, 2:
 from __future__ import annotations
 
 from stdnum.exceptions import *
+from stdnum.util import clean
 
 
 def checksum(number: str, alphabet: str = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ*') -> int:
@@ -61,11 +62,10 @@ def calc_check_digit(number: str, alphabet: str = '0123456789ABCDEFGHIJKLMNOPQRS
 
 def validate(number: str, alphabet: str = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ*') -> str:
     """Check whether the check digit is valid."""
-    try:
-        valid = checksum(number, alphabet) == 1
-    except Exception:  # noqa: B902
+    number = clean(number, max_length=1024 * 1024)
+    if not all(n in alphabet for n in number):
         raise InvalidFormat()
-    if not valid:
+    if checksum(number, alphabet) != 1:
         raise InvalidChecksum()
     return number
 

@@ -1,6 +1,6 @@
 # damm.py - functions for performing the Damm checksum algorithm
 #
-# Copyright (C) 2016-2021 Arthur de Jong
+# Copyright (C) 2016-2026 Arthur de Jong
 #
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
@@ -54,6 +54,7 @@ InvalidChecksum: ...
 from __future__ import annotations
 
 from stdnum.exceptions import *
+from stdnum.util import clean, isdigits
 
 
 TYPE_CHECKING = False
@@ -87,13 +88,12 @@ def checksum(number: str, table: DammTable | None = None) -> int:
 
 def validate(number: str, table: DammTable | None = None) -> str:
     """Check if the number provided passes the Damm algorithm."""
+    number = clean(number, max_length=1024 * 1024)
     if not bool(number):
         raise InvalidFormat()
-    try:
-        valid = checksum(number, table=table) == 0
-    except Exception:  # noqa: B902
+    if not isdigits(number):
         raise InvalidFormat()
-    if not valid:
+    if checksum(number, table=table) != 0:
         raise InvalidChecksum()
     return number
 

@@ -1,6 +1,6 @@
 # mod_11_2.py - functions for performing the ISO 7064 Mod 11, 2 algorithm
 #
-# Copyright (C) 2010-2021 Arthur de Jong
+# Copyright (C) 2010-2026 Arthur de Jong
 #
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
@@ -38,13 +38,17 @@ For a module that can do generic Mod x, 2 calculations see the
 from __future__ import annotations
 
 from stdnum.exceptions import *
+from stdnum.util import clean, isdigits
+
+
+_alphabet = '0123456789X'
 
 
 def checksum(number: str) -> int:
     """Calculate the checksum. A valid number should have a checksum of 1."""
     check = 0
     for n in number:
-        check = (2 * check + int(10 if n == 'X' else n)) % 11
+        check = (2 * check + _alphabet.index(n)) % 11
     return check
 
 
@@ -52,16 +56,15 @@ def calc_check_digit(number: str) -> str:
     """Calculate the extra digit that should be appended to the number to
     make it a valid number."""
     c = (1 - 2 * checksum(number)) % 11
-    return 'X' if c == 10 else str(c)
+    return _alphabet[c]
 
 
 def validate(number: str) -> str:
     """Check whether the check digit is valid."""
-    try:
-        valid = checksum(number) == 1
-    except Exception:  # noqa: B902
+    number = clean(number, max_length=1024 * 1024)
+    if not isdigits(number[:-1]) or number[-1] not in _alphabet:
         raise InvalidFormat()
-    if not valid:
+    if checksum(number) != 1:
         raise InvalidChecksum()
     return number
 

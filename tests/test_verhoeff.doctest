@@ -83,3 +83,12 @@ False
 '1'
 >>> verhoeff.is_valid('123451')
 True
+
+
+Non-ASCII digits (here ARABIC-INDIC DIGITs) are not valid and should be
+rejected instead of being treated as the digits they look like.
+
+>>> verhoeff.validate('١٤٢٨٥٧٠')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
