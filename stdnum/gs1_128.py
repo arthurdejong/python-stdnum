@@ -76,6 +76,10 @@ _ai_validators = {
 }
 
 
+# Application identifiers where the time 9999 means that no time is specified
+_ai_optional_time = ('4324', '4325')
+
+
 def compact(number: str) -> str:
     """Convert the GS1-128 to the minimal representation.
 
@@ -112,13 +116,13 @@ def _encode_decimal(ai: str, fmt: str, value: object) -> tuple[str, str]:
         return ai[:-1] + str(len(decimals)), (number + decimals).rjust(length, '0')
 
 
-def _encode_date(fmt: str, value: object) -> str:
+def _encode_date(ai: str, fmt: str, value: object) -> str:
     """Encode the specified date value given the format."""
     if isinstance(value, (list, tuple)) and fmt in ('N6..12', 'N6[+N6]'):
         # Two date values
         return '%s%s' % (
-            _encode_date('N6', value[0]),
-            _encode_date('N6', value[1]),
+            _encode_date(ai, 'N6', value[0]),
+            _encode_date(ai, 'N6', value[1]),
         )
     elif isinstance(value, datetime.date):
         # Format date in different formats
@@ -128,6 +132,8 @@ def _encode_date(fmt: str, value: object) -> str:
             # Date with a four-digit year (YYYYMMDD), e.g. AI 7250 (DOB).
             return value.strftime('%Y%m%d')
         elif fmt == 'N10':
+            if ai in _ai_optional_time and not isinstance(value, datetime.datetime):
+                return value.strftime('%y%m%d9999')
             return value.strftime('%y%m%d%H%M')
         elif fmt == 'N12':
             # Date and time with a four-digit year (YYYYMMDDhhmm), e.g. AI 7251
@@ -159,7 +165,7 @@ def _encode_value(ai: str, fmt: str, _type: str, value: object) -> tuple[str, st
     if _type == 'decimal':
         return _encode_decimal(ai, fmt, value)
     elif _type == 'date':
-        return ai, _encode_date(fmt, value)
+        return ai, _encode_date(ai, fmt, value)
     else:  # str or int types
         return ai, str(value)
 
@@ -194,9 +200,13 @@ def _decode_decimal(ai: str, fmt: str, value: str) -> decimal.Decimal | tuple[st
     return decimal.Decimal(value)
 
 
-def _decode_date(fmt: str, value: str) -> datetime.date | datetime.datetime | tuple[datetime.date, datetime.date]:
+def _decode_date(
+    ai: str, fmt: str, value: str,
+) -> datetime.date | datetime.datetime | tuple[datetime.date, datetime.date]:
     """Decode the specified date value given the fmt."""
-    if fmt == 'N8':
+    if ai in _ai_optional_time and value[6:] == '9999':
+        return _decode_date(ai, 'N6', value[:6])
+    elif fmt == 'N8':
         # Date with a four-digit year (YYYYMMDD), e.g. AI 7250 (DOB).
         return datetime.datetime.strptime(value, '%Y%m%d').date()
     elif fmt == 'N12':
@@ -215,7 +225,7 @@ def _decode_date(fmt: str, value: str) -> datetime.date | datetime.datetime | tu
         else:
             return datetime.datetime.strptime(value, '%y%m%d').date()
     elif len(value) == 12 and fmt in ('N6..12', 'N6[+N6]'):
-        return (_decode_date('N6', value[:6]), _decode_date('N6', value[6:]))  # type: ignore[return-value]
+        return (_decode_date(ai, 'N6', value[:6]), _decode_date(ai, 'N6', value[6:]))  # type: ignore[return-value]
     else:
         # Other lengths are interpreted as variable-length datetime values
         return datetime.datetime.strptime(value, '%y%m%d%H%M%S'[:len(value)])
@@ -226,7 +236,7 @@ def _decode_value(ai: str, fmt: str, _type: str, value: str) -> Any:
     if _type == 'decimal':
         return _decode_decimal(ai, fmt, value)
     elif _type == 'date':
-        return _decode_date(fmt, value)
+        return _decode_date(ai, fmt, value)
     elif _type == 'int':
         return int(value)
     else:  # str
@@ -346,7 +356,7 @@ def validate(number: str, separator: str = '') -> str:
 def is_valid(number: str, separator: str = '') -> bool:
     """Check if the number provided is a valid GS1-128."""
     try:
-        return bool(validate(number))
+        return bool(validate(number, separator))
     except ValidationError:
         return False
 

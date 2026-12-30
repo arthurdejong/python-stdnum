@@ -99,6 +99,17 @@ We generate dates in various formats, depending on the AI.
 >>> gs1_128.encode({'7251': datetime.datetime(1980, 7, 15, 14, 30)}, parentheses=True)
 '(7251)198007151430'
 
+The delivery dates have 9999 as time if no time is specified. Other AIs that
+need a time do not allow this.
+
+>>> gs1_128.encode({
+...     '4324': datetime.date(2018, 11, 19),
+...     '4325': datetime.datetime(2018, 11, 21, 12, 45),
+... }, parentheses=True, separator='|')
+'(4324)1811199999|(4325)1811211245'
+>>> gs1_128.encode({'7003': datetime.date(2018, 11, 19)}, parentheses=True)
+'(7003)1811190000'
+
 If we try to encode an invalid EAN we will get an error.
 
 >>> gs1_128.encode({'01': '38425876095079'}, parentheses=True)
@@ -162,6 +173,16 @@ We an decode date files from various formats.
 {'7250': datetime.date(1980, 7, 15)}
 >>> pprint.pprint(gs1_128.info('(7251)198007151430'))
 {'7251': datetime.datetime(1980, 7, 15, 14, 30)}
+>>> pprint.pprint(gs1_128.info('(4324)1811199999'))  # no time specified
+{'4324': datetime.date(2018, 11, 19)}
+>>> pprint.pprint(gs1_128.info('(4325)1811191245'))
+{'4325': datetime.datetime(2018, 11, 19, 12, 45)}
+>>> gs1_128.validate('(4324)1811199999')
+'43241811199999'
+>>> gs1_128.validate('(7003)1811199999')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
 
 
 Some formats have an optional part (a minus sign or extra digits) or use the
@@ -191,6 +212,17 @@ consistent format.
 Traceback (most recent call last):
     ...
 InvalidFormat: ...
+
+
+The is_valid() function also uses the separator to find the end of
+variable-length values.
+
+>>> gs1_128.validate('(30)5|(17)181119', separator='|')
+'17181119305'
+>>> gs1_128.is_valid('(30)5|(17)181119', separator='|')
+True
+>>> gs1_128.is_valid('(10)ABC|(17)189999', separator='|')
+False
 
 
 The overall length of a GS1-128 is at most 48 characters, including the FNC1:
