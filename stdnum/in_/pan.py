@@ -97,8 +97,7 @@ def validate(number: str) -> str:
         raise InvalidLength()
     if not _pan_re.match(number):
         raise InvalidFormat()
-    info(number)  # used to check 4th digit
-    if number[5:9] == '0000':
+    if number[3] not in _pan_holder_types or number[5:9] == '0000':
         raise InvalidComponent()
     return number
 
@@ -114,10 +113,8 @@ def is_valid(number: str) -> bool:
 
 def info(number: str) -> dict[str, str]:
     """Provide information that can be decoded from the PAN."""
-    number = compact(number)
-    holder_type = _pan_holder_types.get(number[3])
-    if not holder_type:
-        raise InvalidComponent()
+    number = validate(number)
+    holder_type = _pan_holder_types[number[3]]
     return {
         'holder_type': holder_type,
         'card_holder_type': holder_type,  # for backwards compatibility
