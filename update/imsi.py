@@ -161,7 +161,7 @@ def get_mncs_from_wikipedia():
         response.raise_for_status()
         country = cc = ''
         for line in response.iter_lines(decode_unicode=True):
-            line = util.clean(line.strip())
+            line = util.clean(line.strip(), max_length=1024 * 1024)
             match = _mnc_country_re.match(line)
             if match:
                 country = match.group('country')
