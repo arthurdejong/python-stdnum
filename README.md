@@ -199,6 +199,7 @@ Currently this package supports the following formats:
  * Orgnr (Organisasjonsnummer, Norwegian organisation number)
  * New Zealand bank account number
  * IRD number (New Zealand Inland Revenue Department (Te Tari Tāke) number)
+ * ORCID (Open Researcher and Contributor ID)
  * CUI (Cédula Única de Identidad, Peruvian identity number)
  * RUC (Registro Único de Contribuyentes, Peruvian company tax number)
  * CNIC number (Pakistani Computerised National Identity Card number)

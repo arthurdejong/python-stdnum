@@ -297,6 +297,7 @@ Available formats
    no.orgnr
    nz.bankaccount
    nz.ird
+   orcid
    pe.cui
    pe.ruc
    pk.cnic
