@@ -31,6 +31,38 @@ Traceback (most recent call last):
 InvalidFormat: ...
 
 
+Registers Iceland announced that from 2026-12-14 on numbers of individuals are
+issued without a calculated check digit. These are the test numbers that it
+published for this change on
+https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/kennitolur-an-vartolu/
+
+>>> numbers = '''
+...
+... 020980-4299
+... 040404-4400
+... 100514-8220
+... 241219-8560
+... 281191-3049
+... 300322-8340
+...
+... '''
+>>> [x for x in numbers.splitlines() if x and not kennitala.is_valid(x)]
+[]
+
+
+The date is still checked for these numbers and organisations still need a
+correct check digit.
+
+>>> kennitala.validate('310280-4299')  # invalid date 1980-02-31
+Traceback (most recent call last):
+    ...
+InvalidComponent: ...
+>>> kennitala.validate('450401-3160')
+Traceback (most recent call last):
+    ...
+InvalidChecksum: ...
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = '''
