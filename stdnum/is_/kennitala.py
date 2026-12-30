@@ -22,10 +22,21 @@
 Module for handling Icelandic personal and organisation identity codes
 (kennitala).
 
+Registers Iceland (Þjóðskrá) announced that from 2026-12-14 on numbers of
+individuals are issued without a calculated check digit (the ninth digit).
+The check digit is therefore only validated for organisations.
+
+More information:
+
+* https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/
+* https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/kennitolur-an-vartolu/
+
 >>> validate('450401-3150')  # organisation
 '4504013150'
 >>> validate('120174-3399')  # individual
 '1201743399'
+>>> validate('281191-3049')  # individual, without a calculated check digit
+'2811913049'
 >>> validate('530575-0299')
 Traceback (most recent call last):
     ...
@@ -48,7 +59,8 @@ from stdnum.util import clean
 
 
 # Icelandic personal and organisation identity codes are composed of
-# date part, a dash, two random digits, a checksum, and a century
+# date part, a dash, two random digits, a check digit (calculated for
+# organisations and older personal numbers only), and a century
 # indicator where '9' for 1900-1999 and '0' for 2000 and beyond. For
 # organisations instead of birth date, the registration date is used,
 # and number 4 is added to the first digit.
@@ -73,8 +85,8 @@ def checksum(number: str) -> int:
 
 def validate(number: str) -> str:
     """Check if the number provided is a valid kennitala. It checks the
-    format, whether a valid date is given and whether the check digit is
-    correct."""
+    format, whether a valid date is given and, for organisations, whether
+    the check digit is correct."""
     number = compact(number)
     match = _kennitala_re.search(number)
     if not match:
@@ -94,15 +106,18 @@ def validate(number: str) -> str:
             datetime.date(year, month, day)
     except ValueError:
         raise InvalidComponent()
-    # validate the checksum
-    if checksum(number) != 0:
+    # As announced by Registers Iceland, numbers of individuals issued from
+    # 2026-12-14 on have no calculated check digit. The number does not show
+    # when it was issued so the check is skipped for all individuals.
+    if day >= 40 and checksum(number) != 0:
         raise InvalidChecksum()
     return number
 
 
 def is_valid(number: str) -> bool:
-    """Check if the number provided is a valid HETU. It checks the format,
-    whether a valid date is given and whether the check digit is correct."""
+    """Check if the number provided is a valid kennitala. It checks the
+    format, whether a valid date is given and, for organisations, whether
+    the check digit is correct."""
     try:
         return bool(validate(number))
     except ValidationError:
