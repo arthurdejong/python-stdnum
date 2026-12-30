@@ -193,6 +193,17 @@ Traceback (most recent call last):
 InvalidFormat: ...
 
 
+The is_valid() function also uses the separator to find the end of
+variable-length values.
+
+>>> gs1_128.validate('(30)5|(17)181119', separator='|')
+'17181119305'
+>>> gs1_128.is_valid('(30)5|(17)181119', separator='|')
+True
+>>> gs1_128.is_valid('(10)ABC|(17)189999', separator='|')
+False
+
+
 The overall length of a GS1-128 is at most 48 characters, including the FNC1:
 
 >>> gs1_128.validate('(01)09501101530003(17)140704(10)ABCDEFGHIJKLMNOPQRST(21)01234567890123456789')

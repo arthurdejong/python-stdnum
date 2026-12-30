@@ -346,7 +346,7 @@ def validate(number: str, separator: str = '') -> str:
 def is_valid(number: str, separator: str = '') -> bool:
     """Check if the number provided is a valid GS1-128."""
     try:
-        return bool(validate(number))
+        return bool(validate(number, separator))
     except ValidationError:
         return False
 
