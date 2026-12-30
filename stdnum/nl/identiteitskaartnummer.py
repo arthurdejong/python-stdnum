@@ -75,7 +75,7 @@ def validate(number: str) -> str:
     if not re.match('^[A-Z]{2}[0-9A-Z]{6}[0-9]$', number):
         raise InvalidFormat()
     if 'O' in number:
-        raise InvalidComponent(InvalidComponent("The letter 'O' is not allowed"))
+        raise InvalidComponent()
     return number
 
 
