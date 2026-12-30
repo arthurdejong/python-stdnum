@@ -44,7 +44,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-_businessid_re = re.compile('^[0-9]+[a-z]$')
+_businessid_re = re.compile(r'^[0-9]+[a-z]\Z')
 
 
 def compact(number: str) -> str:

@@ -57,7 +57,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-_bic_re = re.compile(r'^[A-Z]{4}(?P<country_code>[A-Z]{2})[0-9A-Z]{2}([0-9A-Z]{3})?$')
+_bic_re = re.compile(r'^[A-Z]{4}(?P<country_code>[A-Z]{2})[0-9A-Z]{2}([0-9A-Z]{3})?\Z')
 
 
 # Valid BIC country codes are ISO 3166-1 alpha-2 with the addition of

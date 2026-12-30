@@ -65,7 +65,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-_pan_re = re.compile(r'^[A-Z]{5}[0-9]{4}[A-Z]$')
+_pan_re = re.compile(r'^[A-Z]{5}[0-9]{4}[A-Z]\Z')
 
 _pan_holder_types = {
     'A': 'Association of Persons (AOP)',

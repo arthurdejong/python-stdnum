@@ -85,7 +85,7 @@ def _struct_to_re(structure: str) -> re.Pattern[str]:
             'c': '[A-Za-z0-9]',
         }[match.group(2)]
         return '%s{%s}' % (chars, match.group(1))
-    return re.compile('^%s$' % _struct_re.sub(conv, structure))
+    return re.compile(r'^%s\Z' % _struct_re.sub(conv, structure))
 
 
 def _get_cc_module(cc: str) -> NumberValidationModule | None:

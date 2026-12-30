@@ -59,7 +59,7 @@ from stdnum.util import clean
 # The number consists of 11 characters, where the first one is an A (for
 # individuals) or a P (for non-individuals), the last one is a letter, and the
 # rest are digits.
-_pin_re = re.compile(r'^[A|P]{1}[0-9]{9}[A-Z]{1}$')
+_pin_re = re.compile(r'^[A|P]{1}[0-9]{9}[A-Z]{1}\Z')
 
 
 def compact(number: str) -> str:

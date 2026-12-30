@@ -65,7 +65,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-aadhaar_re = re.compile(r'^[2-9][0-9]{11}$')
+aadhaar_re = re.compile(r'^[2-9][0-9]{11}\Z')
 """Regular expression used to check syntax of Aadhaar numbers."""
 
 

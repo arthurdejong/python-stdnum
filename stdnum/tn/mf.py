@@ -84,7 +84,7 @@ def compact(number: str) -> str:
     """
     number = clean(number, ' /.-').upper()
     # Zero pad the numeric serial to length 7
-    match = re.match(r'^(?P<serial>[0-9]+)(?P<rest>.*)$', number)
+    match = re.match(r'^(?P<serial>[0-9]+)(?P<rest>.*)\Z', number)
     if match:
         number = match.group('serial').zfill(7) + match.group('rest')
     return number

@@ -59,7 +59,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-_EPIC_RE = re.compile(r'^[A-Z]{3}[0-9]{7}$')
+_EPIC_RE = re.compile(r'^[A-Z]{3}[0-9]{7}\Z')
 
 
 def compact(number: str) -> str:

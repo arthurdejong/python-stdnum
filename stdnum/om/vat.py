@@ -62,7 +62,7 @@ from stdnum.util import clean
 
 
 # the VATIN consists of the OM prefix followed by ten digits
-_vatin_re = re.compile(r'^OM[0-9]{9}[0-9X]$')
+_vatin_re = re.compile(r'^OM[0-9]{9}[0-9X]\Z')
 
 
 def compact(number: str) -> str:

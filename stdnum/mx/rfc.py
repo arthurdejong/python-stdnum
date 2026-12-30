@@ -112,20 +112,20 @@ def validate(number: str, validate_check_digits: bool = False) -> str:
     number = compact(number)
     if len(number) in (10, 13):
         # number assigned to person
-        if not re.match('^[A-Z&Ñ]{4}[0-9]{6}[0-9A-Z]{0,3}$', number):
+        if not re.match(r'^[A-Z&Ñ]{4}[0-9]{6}[0-9A-Z]{0,3}\Z', number):
             raise InvalidFormat()
         if number[:4] in _name_blacklist:
             raise InvalidComponent()
         _get_date(number[4:10])
     elif len(number) == 12:
         # number assigned to company
-        if not re.match('^[A-Z&Ñ]{3}[0-9]{6}[0-9A-Z]{3}$', number):
+        if not re.match(r'^[A-Z&Ñ]{3}[0-9]{6}[0-9A-Z]{3}\Z', number):
             raise InvalidFormat()
         _get_date(number[3:9])
     else:
         raise InvalidLength()
     if validate_check_digits and len(number) >= 12:
-        if not re.match('^[1-9A-V][1-9A-Z][0-9A]$', number[-3:]):
+        if not re.match(r'^[1-9A-V][1-9A-Z][0-9A]\Z', number[-3:]):
             raise InvalidComponent()
         if number[-1] != calc_check_digit(number[:-1]):
             raise InvalidChecksum()

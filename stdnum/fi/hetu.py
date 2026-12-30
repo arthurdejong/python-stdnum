@@ -59,7 +59,7 @@ _century_codes.update(dict.fromkeys(('A', 'B', 'C', 'D', 'E', 'F'), 2000))
 # ddmmyyciiiC
 _hetu_re = re.compile(r'^(?P<day>[0123][0-9])(?P<month>[01][0-9])(?P<year>[0-9][0-9])'
                       r'(?P<century>[-+ABCDEFYXWVU])(?P<individual>[0-9][0-9][0-9])'
-                      r'(?P<control>[0-9ABCDEFHJKLMNPRSTUVWXY])$')
+                      r'(?P<control>[0-9ABCDEFHJKLMNPRSTUVWXY])\Z')
 
 
 def compact(number: str) -> str:

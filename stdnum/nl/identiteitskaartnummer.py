@@ -72,7 +72,7 @@ def validate(number: str) -> str:
     number = compact(number)
     if len(number) != 9:
         raise InvalidLength()
-    if not re.match('^[A-Z]{2}[0-9A-Z]{6}[0-9]$', number):
+    if not re.match(r'^[A-Z]{2}[0-9A-Z]{6}[0-9]\Z', number):
         raise InvalidFormat()
     if 'O' in number:
         raise InvalidComponent()

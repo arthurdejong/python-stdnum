@@ -46,7 +46,7 @@ from stdnum.util import clean
 # An ISRC is composed of a country code, a registrant code a year of
 # reference and designation code.
 _isrc_re = re.compile(
-    r'^(?P<country>[A-Z]{2})(?P<registrant>[A-Z0-9]{3})(?P<year>[0-9]{2})(?P<record>[0-9]{5})$')
+    r'^(?P<country>[A-Z]{2})(?P<registrant>[A-Z0-9]{3})(?P<year>[0-9]{2})(?P<record>[0-9]{5})\Z')
 
 
 # These special codes are allowed for ISRC

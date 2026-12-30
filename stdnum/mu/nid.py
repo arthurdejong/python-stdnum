@@ -45,7 +45,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-_nid_re = re.compile('^[A-Z][0-9]+[0-9A-Z]$')
+_nid_re = re.compile(r'^[A-Z][0-9]+[0-9A-Z]\Z')
 
 
 # characters used for checksum calculation

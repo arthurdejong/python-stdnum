@@ -97,7 +97,7 @@ class _Format():
 
     def __init__(self, fmt: str) -> None:
         self._fmt = fmt
-        self._re = re.compile('^%s$' % re.sub(
+        self._re = re.compile(r'^%s\Z' % re.sub(
             r'([FBUP])\1*',
             lambda x: r'(\d{%d})' % len(x.group(0)), fmt))
 

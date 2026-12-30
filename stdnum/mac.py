@@ -50,7 +50,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-_mac_re = re.compile('^([0-9a-f]{2}:){5}[0-9a-f]{2}$')
+_mac_re = re.compile(r'^([0-9a-f]{2}:){5}[0-9a-f]{2}\Z')
 
 
 def compact(number: str) -> str:

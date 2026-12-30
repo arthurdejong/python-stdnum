@@ -58,10 +58,10 @@ _cleanup_re = re.compile(r'[ /\\-]+')
 
 # This pattern should match numbers that for some reason have a full date
 # as last field for the old format
-_old_onrc_fulldate_re = re.compile(r'^([A-Z][0-9]+/[0-9]+/)[0-9]{2}[.][0-9]{2}[.]([0-9]{4})$')
+_old_onrc_fulldate_re = re.compile(r'^([A-Z][0-9]+/[0-9]+/)[0-9]{2}[.][0-9]{2}[.]([0-9]{4})\Z')
 
 # This pattern should match all valid numbers in the old format
-_old_onrc_re = re.compile(r'^[A-Z][0-9]+/[0-9]+/[0-9]+$')
+_old_onrc_re = re.compile(r'^[A-Z][0-9]+/[0-9]+/[0-9]+\Z')
 
 # List of valid counties
 _counties = set(list(range(1, 41)) + [51, 52])

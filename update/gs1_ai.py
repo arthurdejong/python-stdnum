@@ -73,9 +73,9 @@ if __name__ == '__main__':
     print('# on %s' % datetime.datetime.now(datetime.UTC))
     for ai1, ai2, format, require_fnc1, name, description in group_ai_ranges(fetch_ais()):
         _type = 'str'
-        if re.match(r'^(N[68]\[?\+)?N[0-9]*[.]*[0-9]+\]?$', format) and 'date' in description.lower():
+        if re.match(r'^(N[68]\[?\+)?N[0-9]*[.]*[0-9]+\]?\Z', format) and 'date' in description.lower():
             _type = 'date'
-        elif re.match(r'^N[.]*[0-9]+$', format) and 'count' in description.lower():
+        elif re.match(r'^N[.]*[0-9]+\Z', format) and 'count' in description.lower():
             _type = 'int'
         ai = ai1
         if ai1 != ai2:

@@ -114,7 +114,7 @@ def validate(number: str, validate_check_digits: bool = True) -> str:
     number = compact(number)
     if len(number) != 18:
         raise InvalidLength()
-    if not re.match('^[A-Z]{4}[0-9]{6}[A-Z]{6}[0-9A-Z][0-9]$', number):
+    if not re.match(r'^[A-Z]{4}[0-9]{6}[A-Z]{6}[0-9A-Z][0-9]\Z', number):
         raise InvalidFormat()
     if number[:4] in _name_blacklist:
         raise InvalidComponent()

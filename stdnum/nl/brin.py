@@ -54,7 +54,7 @@ from stdnum.util import clean
 # this regular expression is based on what was found in the online
 # database: the first two digits are always numeric, followed by two
 # letters and an optional two letter location identifier
-_brin_re = re.compile(r'^(?P<brin>[0-9]{2}[A-Z]{2})(?P<location>[0-9]{2})?$')
+_brin_re = re.compile(r'^(?P<brin>[0-9]{2}[A-Z]{2})(?P<location>[0-9]{2})?\Z')
 
 
 def compact(number: str) -> str:

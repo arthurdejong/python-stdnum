@@ -135,7 +135,7 @@ def cleanup_value(val):
 # This matches a heading on the Wikipedia page, e.g.
 # ==== [[Albania]] - AL ====
 _mnc_country_re = re.compile(
-    r'^[=]{2,4}\s+(?P<country>.*?)(\s+-\s+(?P<cc>[^\s]{2}))?\s+[=]{2,4}$')
+    r'^[=]{2,4}\s+(?P<country>.*?)(\s+-\s+(?P<cc>[^\s]{2}))?\s+[=]{2,4}\Z')
 
 # This matches a line containing a MCC/MNC, e.g.
 # | 232 || 02 || || A1 Telekom Austria || Reserved || ||

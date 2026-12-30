@@ -44,7 +44,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-_ec_number_re = re.compile(r'^[0-9]{3}-[0-9]{3}-[0-9]$')
+_ec_number_re = re.compile(r'^[0-9]{3}-[0-9]{3}-[0-9]\Z')
 
 
 def compact(number: str) -> str:

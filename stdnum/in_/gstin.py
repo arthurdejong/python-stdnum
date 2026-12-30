@@ -69,7 +69,7 @@ from stdnum.in_ import pan
 from stdnum.util import clean
 
 
-_GSTIN_RE = re.compile(r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]{3}$')
+_GSTIN_RE = re.compile(r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]{3}\Z')
 
 _ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 

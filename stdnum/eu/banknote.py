@@ -40,7 +40,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean, isdigits
 
 
-_format_re = re.compile(r'^[0-9A-Z]{2}[0-9]+$')
+_format_re = re.compile(r'^[0-9A-Z]{2}[0-9]+\Z')
 
 
 def compact(number: str) -> str:

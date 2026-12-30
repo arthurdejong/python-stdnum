@@ -55,7 +55,7 @@ from stdnum.util import clean
 _kennitala_re = re.compile(
     r'^(?P<day>[01234567][0-9])(?P<month>[01][0-9])(?P<year>[0-9][0-9])'
     r'(?P<random>[0-9][0-9])(?P<control>[0-9])'
-    r'(?P<century>[09])$')
+    r'(?P<century>[09])\Z')
 
 
 def compact(number: str) -> str:

@@ -85,7 +85,7 @@ def download_sql():
 def parse_sql(lines):
     """Extract Kode Wilayah (province and regency) and name from the SQL dump file."""
     for line in lines:
-        m = re.match(r"^\('(?P<code>[0-9]{2}([.][0-9]{2})?)','(?P<name>.*)'\)[;,]\s*$", line)
+        m = re.match(r"^\('(?P<code>[0-9]{2}([.][0-9]{2})?)','(?P<name>.*)'\)[;,]\s*\Z", line)
         if m:
             yield m.group('code'), m.group('name').strip()
 

@@ -83,7 +83,7 @@ if __name__ == '__main__':
     # Find the download link
     document = lxml.html.document_fromstring(response.content)
     links = [a.get('href') for a in document.findall('.//a[@href]')]
-    link_url = next(a for a in links if re.match(r'.*/cfi/.*xlsx?$', a))
+    link_url = next(a for a in links if re.match(r'.*/cfi/.*xlsx?\Z', a))
     # Download and parse the spreadsheet
     response = requests.get(link_url, timeout=30, headers={'User-Agent': user_agent})
     response.raise_for_status()

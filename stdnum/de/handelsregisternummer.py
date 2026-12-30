@@ -603,8 +603,8 @@ _court_re = r'(?P<court>.*)'
 _registry_re = r'(?P<registry>%s)' % '|'.join(REGISTRY_TYPES)
 _number_re = r'(?P<nr>[1-9][0-9]{0,5})(\s*(?P<x>[A-ZÖ]{1,3}))?'
 _formats = [
-    _registry_re + r'\s+' + _number_re + r',?\s+' + _court_re + '$',
-    _court_re + r',?\s+' + _registry_re + r'\s+' + _number_re + '$',
+    _registry_re + r'\s+' + _number_re + r',?\s+' + _court_re + r'\Z',
+    _court_re + r',?\s+' + _registry_re + r'\s+' + _number_re + r'\Z',
 ]
 
 

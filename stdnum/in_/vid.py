@@ -63,7 +63,7 @@ from stdnum.exceptions import *
 from stdnum.util import clean
 
 
-_vid_re = re.compile(r'^[2-9][0-9]{15}$')
+_vid_re = re.compile(r'^[2-9][0-9]{15}\Z')
 """Regular expression used to check syntax of VID numbers."""
 
 

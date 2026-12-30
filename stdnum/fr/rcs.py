@@ -57,7 +57,7 @@ from stdnum.util import clean
 
 
 _rcs_validation_regex = re.compile(
-    r'^ *(?P<tag>RCS|rcs) +(?P<city>.*?) +(?P<letter>[AB]) *(?P<siren>(?:\d *){9})\b *$',
+    r'^ *(?P<tag>RCS|rcs) +(?P<city>.*?) +(?P<letter>[AB]) *(?P<siren>(?:\d *){9})\b *\Z',
 )
 
 

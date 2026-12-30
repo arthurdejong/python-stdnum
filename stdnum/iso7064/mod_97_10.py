@@ -62,7 +62,7 @@ def calc_check_digits(number: str) -> str:
 def validate(number: str) -> str:
     """Check whether the check digit is valid."""
     number = clean(number, max_length=1024 * 1024)
-    if not re.match('^[0-9A-Z]+$', number):
+    if not re.match(r'^[0-9A-Z]+\Z', number):
         raise InvalidFormat()
     if checksum(number) != 1:
         raise InvalidChecksum()
