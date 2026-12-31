@@ -64,7 +64,7 @@ def validate(number: str) -> str:
         raise InvalidFormat()
     if number[8] not in OPERATORS:
         raise InvalidComponent()
-    if not isdigits(number[9:12]):
+    if not isdigits(number[9:]):
         raise InvalidFormat()
     return number
 

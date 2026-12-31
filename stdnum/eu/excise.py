@@ -35,6 +35,8 @@ More information:
 
 from __future__ import annotations
 
+import re
+
 from stdnum.eu.vat import MEMBER_STATES
 from stdnum.exceptions import *
 from stdnum.util import NumberValidationModule, clean, get_cc_module
@@ -67,6 +69,8 @@ def validate(number: str) -> str:
     number = compact(number)
     if len(number) != 13:
         raise InvalidLength()
+    if not re.fullmatch(r'[0-9A-Z]+', number[2:]):
+        raise InvalidFormat()
     module = _get_cc_module(number[:2])
     if module:
         module.validate(number)

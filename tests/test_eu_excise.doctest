@@ -39,6 +39,23 @@ Traceback (most recent call last):
 InvalidComponent: ...
 
 
+The part after the country code should only contain ASCII letters and
+digits.
+
+>>> excise.validate('LU987AB!')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> excise.validate('LU٩٨٧ABC')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> excise.validate('FR023004N944!')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+
+
 These have been found online and should all be valid numbers.
 
 >>> numbers = '''
