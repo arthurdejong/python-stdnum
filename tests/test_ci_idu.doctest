@@ -1,0 +1,102 @@
+test_ci_idu.doctest - more detailed doctests for stdnum.ci.idu module
+
+Copyright (C) 2026 Niass
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains more detailed doctests for the stdnum.ci.idu module. It
+tries to test more corner cases and detailed functionality that is not really
+useful as module documentation.
+
+>>> from stdnum.ci import idu
+
+
+Tests for some corner cases.
+
+>>> idu.validate(' ci 2021 0002364 o ')
+'CI20210002364O'
+>>> idu.validate('CI-2021-000236 O')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> idu.validate('CI-2021-00023640')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> idu.validate('CI-2021-000X364 O')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> idu.validate('SN-2021-0002364 O')
+Traceback (most recent call last):
+    ...
+InvalidComponent: ...
+>>> idu.format('ci20210002364o')
+'CI-2021-0002364 O'
+
+
+In most numbers the last letter is the sequence number modulo 25 but these
+company numbers from 2019 and 2020 do not follow that.
+
+>>> idu.validate('CI-2019-0004292 K')
+'CI20190004292K'
+>>> idu.validate('CI-2020-0011748 J')
+'CI20200011748J'
+>>> idu.validate('CI-2020-0014890 K')
+'CI20200014890K'
+
+
+These are numbers of companies from the public IDU directory and should all be
+valid numbers.
+
+>>> numbers = '''
+...
+... CI-2012-0000194 T
+... CI-2019-0000219 T
+... CI-2021-0005516 Q
+... CI-2021-0010793 S
+... CI-2021-0015043 S
+... CI-2021-0015668 S
+... CI-2022-0020813 N
+... CI-2022-0022641 Q
+... CI-2022-0027912 M
+... CI-2022-0032370 U
+... CI-2022-0036433 I
+... CI-2022-0040013 N
+... CI-2023-0041359 J
+... CI-2023-0042236 L
+... CI-2023-0043149 Y
+... CI-2023-0043612 M
+... CI-2023-0048548 X
+... CI-2023-0050663 N
+... CI-2023-0054153 D
+... CI-2023-0062524 Y
+... CI-2023-0064927 C
+... CI-2024-0004708 I
+... CI-2024-0007558 I
+... CI-2024-0011106 G
+... CI-2024-0012414 O
+... CI-2024-0013000 A
+... CI-2024-0013383 I
+... CI-2024-0013894 T
+... CI-2024-0015446 V
+... CI-2024-0071050 A
+... CI-2024-0072297 W
+... CI-2024-0075320 U
+... CI-2025-0025025 A
+...
+... '''
+>>> [x for x in numbers.splitlines() if x and not idu.is_valid(x)]
+[]
