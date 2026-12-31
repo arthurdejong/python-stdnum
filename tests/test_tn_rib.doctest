@@ -1,0 +1,85 @@
+test_tn_rib.doctest - more detailed doctests for stdnum.tn.rib module
+
+Copyright (C) 2026 Montassar Ben Mesmia
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, see <https://www.gnu.org/licenses/>.
+
+
+This file contains more detailed doctests for the stdnum.tn.rib module. It
+tries to test more corner cases and detailed functionality that is not really
+useful as module documentation.
+
+>>> from stdnum.tn import rib
+
+
+Tests for some corner cases.
+
+>>> rib.validate('10-006-0351835984788-31')
+'10006035183598478831'
+>>> rib.validate('1000603518359847883A')
+Traceback (most recent call last):
+    ...
+InvalidFormat: ...
+>>> rib.validate('100060351835984788311')
+Traceback (most recent call last):
+    ...
+InvalidLength: ...
+>>> rib.validate('10006035183598748831')  # two digits swapped
+Traceback (most recent call last):
+    ...
+InvalidChecksum: ...
+>>> rib.format('17000000000000454581')
+'17 000 0000000004545 81'
+>>> rib.to_iban('17 000 0000000004545 81')
+'TN5917000000000000454581'
+
+
+The check digits go from 01 to 97 (never 00).
+
+>>> rib.calc_check_digits('000000000000000000')
+'97'
+>>> rib.is_valid('00000000000000000000')
+False
+
+
+These have been found online and should all be valid numbers.
+
+>>> numbers = '''
+...
+... 00038000405000000040
+... 00038000410911100015
+... 04021107008049747287
+... 04042127005034264147
+... 04057142008443989262
+... 04504011404400235215
+... 05000000001508508829
+... 05203000072501056701
+... 07309007510556998236
+... 07807008110330132954
+... 08008000671001365736
+... 08209000362003554741
+... 08906000142001679029
+... 10000000005070878877
+... 10113108000707078855
+... 17000000000000454581
+... 17000000000049300095
+... 17001000000000005523
+... 17001000000006100033
+... 17001000000268880308
+... 17706000000219338813
+... 17706000000336463985
+...
+... '''
+>>> [x for x in numbers.splitlines() if x and not rib.is_valid(x)]
+[]
