@@ -43,16 +43,42 @@ Check valid VAT numbers for several countries with existing validation:
 A duplicated country code is not valid, even though the country
 module itself accepts its own prefix:
 
->>> vatin.is_valid('BE BE 0308.357.159')
+>>> vatin.validate('MX MXDE 111111 GR2')  # the second "MX" is part of the number
+'MXMXDE111111GR2'
+>>> vatin.is_valid('MX DE 111111 GR2')  # "MX" is the country code, the rest is not a valid RFC
 False
->>> vatin.is_valid('BEBE0308357159')
+>>> vatin.validate('BE 0308.357.159')  # normal Belgian VAT number
+'BE0308357159'
+>>> vatin.is_valid('BE BE 0308.357.159')  # duplicate country code is rejected
 False
->>> vatin.is_valid('EL EL082857563')
+>>> vatin.is_valid('BE.BE 0308.357.159')  # duplicate country code with separator is rejected
 False
->>> vatin.validate('BE BE 0308.357.159')
-Traceback (most recent call last):
-    ...
-InvalidFormat: ...
+>>> vatin.is_valid('LU:LU 150 274 42')  # duplicate country code with separator is rejected
+False
+>>> vatin.is_valid('DK,DK,13585628')  # duplicate country code with separator is rejected
+False
+>>> vatin.is_valid('GR082857563')  # normal Greece country code
+True
+>>> vatin.is_valid('EL082857563')  # alternative Greek country code
+True
+>>> vatin.is_valid('GR EL082857563')  # duplicate country code
+False
+>>> vatin.validate('CY-10259033P')  # normal Cypriot VAT number
+'CY10259033P'
+>>> vatin.validate('EG \u0663\u0663\u0661-\u0661\u0660\u0665-\u0662\u0666\u0668')  # Egyptian number with Arabic-indic digits
+'EG331105268'
+>>> vatin.validate('OM 1100 0060 83')  # in Oman, OM is part of the number
+'OM1100006083'
+>>> vatin.validate('CHE-107.787.577 IVA')  # the CH prefix is part of the number
+'CHE107787577IVA'
+>>> vatin.is_valid('CH CHE-107.787.577 IVA')  # duplicate CH prefix
+False
+>>> vatin.validate('RO 185 472 90')  # Romanian number validate() retains RO if present
+'RO18547290'
+>>> vatin.is_valid('RO RO 185 472 90')  # duplicate RO prefix
+False
+>>> vatin.validate('MC53000004605')  # Monaco numbers get the FR prefix
+'MCFR53000004605'
 
 Try validating invalid VAT numbers for country with validation:
 

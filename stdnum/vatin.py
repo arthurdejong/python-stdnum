@@ -71,35 +71,43 @@ def _get_cc_module(cc: str) -> NumberValidationModule:
     return module
 
 
-def _duplicate_country_code_rest(number: str) -> str | None:
-    """Return the number without a repeated country code, if any.
+# Country codes whose VAT module expects the country code to be part
+# of the number (and retains it in the validated number) instead of
+# accepting the number without it. For all other countries the module
+# is passed the number without the country code and the country code
+# is prefixed to the result.
+_prefix_country_codes = frozenset(['ch', 'eu', 'im', 'om', 'ro'])
+
+
+def _has_duplicate_country_code(number: str) -> bool:
+    """Check whether the number repeats its country code.
 
     Some country modules accept (and strip) their own country prefix,
     so validate() below would otherwise accept numbers with a
     duplicated country code such as 'BE BE 0308.357.159'. Greece
     (EL/GR) and Northern Ireland (XI/GB) use alternate codes, which
-    count as duplicates of each other. The repeated code is only a
-    duplicate if the remainder is a valid number on its own: in
-    'MX MXDE 111111 GR2' the second 'MX' is part of the number.
+    count as duplicates of each other, and Swiss numbers carry a
+    'CHE' prefix. The repeated code only counts as a duplicate when
+    it stands on its own (followed by a separator, a digit or the
+    end of the number): in 'MX MXDE 111111 GR2' the second 'MX' is
+    part of the number itself.
     """
     cc = number[:2].upper()
     aliases = {'EL': ('EL', 'GR'), 'GR': ('EL', 'GR'),
-               'XI': ('XI', 'GB'), 'GB': ('XI', 'GB')}.get(cc, (cc,))
-    match = re.match(
-        r'[\s\-./]*(?:%s)' % '|'.join(aliases), number[2:], re.IGNORECASE)
-    if match:
-        return number[2 + match.end():]
-    return None
+               'XI': ('XI', 'GB'), 'GB': ('XI', 'GB'),
+               'CH': ('CHE',)}.get(cc, (cc,))
+    return bool(re.match(
+        r'[\s\-./:,]*(?:%s)(?![A-Za-z])' % '|'.join(aliases),
+        number[2:], re.IGNORECASE))
 
 
 def compact(number: str) -> str:
     """Convert the number to the minimal representation."""
     number = clean(number)
     module = _get_cc_module(number[:2])
-    try:
-        return number[:2].upper() + module.compact(number[2:])
-    except ValidationError:
+    if number[:2].lower() in _prefix_country_codes:
         return module.compact(number)
+    return number[:2].upper() + module.compact(number[2:])
 
 
 def validate(number: str) -> str:
@@ -109,18 +117,11 @@ def validate(number: str) -> str:
     """
     number = clean(number, '')
     module = _get_cc_module(number[:2])
-    rest = _duplicate_country_code_rest(number)
-    if rest is not None:
-        try:
-            module.validate(rest)
-        except ValidationError:
-            pass  # the repeated code is part of the number itself
-        else:
-            raise InvalidFormat()
-    try:
-        return number[:2].upper() + module.validate(number[2:])
-    except ValidationError:
+    if _has_duplicate_country_code(number):
+        raise InvalidFormat()
+    if number[:2].lower() in _prefix_country_codes:
         return module.validate(number)
+    return number[:2].upper() + module.validate(number[2:])
 
 
 def is_valid(number: str) -> bool:
