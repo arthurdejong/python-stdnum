@@ -36,9 +36,19 @@ contains the country-specific identifier.
 'MT50ZZZ670169305T'
 >>> calc_check_digits('ESXXZZZ47690558N')
 '23'
+>>> validate('ES23!!!47690558N')
+Traceback (most recent call last):
+    ...
+InvalidFormat: The number has an invalid format.
+>>> validate('ESBYZZZ47690558N')
+Traceback (most recent call last):
+    ...
+InvalidFormat: The number has an invalid format.
 """
 
 from __future__ import annotations
+
+import re
 
 from stdnum.exceptions import *
 from stdnum.iso7064 import mod_97_10
@@ -54,6 +64,11 @@ def compact(number: str) -> str:
 def validate(number: str) -> str:
     """Check if the number provided is a valid AT-02."""
     number = compact(number)
+    # The country code is two letters, followed by two check digits and
+    # the three character alphanumeric Creditor Business Code. The
+    # business code is not part of the checksum so check its format here.
+    if not re.match(r'^[A-Z]{2}[0-9]{2}[A-Z0-9]{3}', number):
+        raise InvalidFormat()
     # Perform checksum validation, excluding positions 5 to 7 and moving
     # some digits to the end
     mod_97_10.validate(number[7:] + number[:4])
