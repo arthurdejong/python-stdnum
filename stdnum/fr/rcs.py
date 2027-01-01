@@ -64,8 +64,12 @@ _rcs_validation_regex = re.compile(
 def compact(number: str) -> str:
     """Convert the number to the minimal representation."""
     parts = clean(number).split()
-    rest = ''.join(parts[2:])
-    return ' '.join(parts[:2] + [rest[:1], siren.compact(rest[1:])])
+    # the name of the city can consist of multiple words
+    index = next(
+        (i for i, part in enumerate(parts) if i > 1 and re.match(r'[AB][0-9.]*\Z', part)),
+        2)
+    rest = ''.join(parts[index:])
+    return ' '.join(parts[:index] + [rest[:1], siren.compact(rest[1:])])
 
 
 def validate(number: str) -> str:

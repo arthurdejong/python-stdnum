@@ -28,6 +28,10 @@ This file contains more detailed doctests for the stdnum.fr.rcs module.
 'RCS Nancy B 323159715'
 >>> rcs.validate('RCS Nancy B323 159715')
 'RCS Nancy B 323159715'
+>>> rcs.validate('RCS Le Mans B 323 159 715')
+'RCS Le Mans B 323159715'
+>>> rcs.validate('RCS Salon de Provence B323 159715')
+'RCS Salon de Provence B 323159715'
 >>> rcs.validate('RCS Nancy B 323 159 716')
 Traceback (most recent call last):
     ...
@@ -42,11 +46,15 @@ Traceback (most recent call last):
 InvalidFormat: ...
 >>> rcs.format('RCS Nancy B323159715')
 'RCS Nancy B 323 159 715'
+>>> rcs.format('RCS Le Mans B323159715')
+'RCS Le Mans B 323 159 715'
 >>> rcs.format('invalid')
 Traceback (most recent call last):
     ...
 InvalidFormat: ...
 >>> rcs.to_siren('RCS Nancy B 323159 715')
+'323159715'
+>>> rcs.to_siren('RCS Le Mans B 323 159 715')
 '323159715'
 >>> rcs.to_siren('invalid')
 Traceback (most recent call last):
