@@ -24,7 +24,8 @@ There are currently three address formats in use:
 
 * P2PKH: pay to pubkey hash
 * P2SH: pay to script hash
-* Bech32
+* Bech32 (witness version 0) and Bech32m (witness version 1 and later,
+  including Taproot)
 
 More information:
 
@@ -135,9 +136,12 @@ def validate(number: str) -> str:
         if len(number) < 11 or len(number) > 90:
             raise InvalidLength()
         data = [_bech32_alphabet.index(x) for x in number[3:]]
-        if bech32_checksum(_expand_hrp('bc') + data) != 1:
-            raise InvalidChecksum()
         witness_version = data[0]
+        # BIP 350: witness version 0 uses the Bech32 checksum constant 1,
+        # witness versions 1 to 16 use the Bech32m constant 0x2bc830a3.
+        expected = 1 if witness_version == 0 else 0x2bc830a3
+        if bech32_checksum(_expand_hrp('bc') + data) != expected:
+            raise InvalidChecksum()
         witness_program = b32decode(data[1:-6])
         if witness_version > 16:
             raise InvalidComponent()
